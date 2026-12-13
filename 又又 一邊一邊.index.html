@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Ngữ Pháp Tiếng Trung Phồn Thể: 又...又... vs 一邊...一邊...</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js for Sound Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Mulish for Vietnamese & Noto Sans TC for Traditional Chinese -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Fonts Setup */
+        body {
+            font-family: 'Mulish', sans-serif;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            user-select: none;
+            overflow-x: hidden;
+        }
+        .zh-text {
+            font-family: 'Noto Sans TC', 'Mulish', sans-serif;
+        }
+
+        /* Samsung Galaxy S24 Ultra / Flagship Lavender Frame Styling */
+        .samsung-frame {
+            background: linear-gradient(145deg, #d8b4fe, #c084fc, #a855f7);
+            border-radius: 36px;
+            padding: 12px;
+            box-shadow: 
+                0 25px 50px -12px rgba(88, 28, 135, 0.45),
+                inset 0 2px 4px rgba(255, 255, 255, 0.6),
+                inset 0 -3px 6px rgba(88, 28, 135, 0.4);
+            position: relative;
+            border: 3px solid #e9d5ff;
+        }
+
+        /* Side Hardware Buttons on the Phone Frame */
+        .phone-btn-vol {
+            position: absolute;
+            top: -6px;
+            left: 140px;
+            width: 75px;
+            height: 5px;
+            background: #c084fc;
+            border-radius: 4px 4px 0 0;
+            box-shadow: 0 -1px 2px rgba(0,0,0,0.2);
+        }
+        .phone-btn-power {
+            position: absolute;
+            top: -6px;
+            left: 235px;
+            width: 40px;
+            height: 5px;
+            background: #c084fc;
+            border-radius: 4px 4px 0 0;
+            box-shadow: 0 -1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Inner Screen */
+        .samsung-screen {
+            background-color: #faf5ff;
+            border-radius: 26px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 0 15px rgba(107, 33, 168, 0.15);
+        }
+
+        /* Punch-hole Front Camera (Landscape left-center) */
+        .punch-hole-camera {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            background: radial-gradient(circle at 35% 35%, #3b3b54, #09090b 70%);
+            border-radius: 50%;
+            border: 1.5px solid #27272a;
+            z-index: 50;
+            box-shadow: 0 0 4px rgba(0,0,0,0.5);
+        }
+
+        /* 3D Floating Glossy Buttons */
+        .btn-3d-purple {
+            background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%);
+            box-shadow: 0 6px 0 #581c87, 0 10px 15px rgba(126, 34, 206, 0.35);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-3d-purple:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #581c87, 0 14px 20px rgba(126, 34, 206, 0.45);
+        }
+        .btn-3d-purple:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #581c87, 0 4px 8px rgba(126, 34, 206, 0.3);
+        }
+
+        .btn-3d-pink {
+            background: linear-gradient(180deg, #f472b6 0%, #db2777 100%);
+            box-shadow: 0 6px 0 #9d174d, 0 10px 15px rgba(219, 39, 119, 0.35);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-3d-pink:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #9d174d, 0 14px 20px rgba(219, 39, 119, 0.45);
+        }
+        .btn-3d-pink:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #9d174d, 0 4px 8px rgba(219, 39, 119, 0.3);
+        }
+
+        .btn-3d-amber {
+            background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+            box-shadow: 0 5px 0 #92400e, 0 8px 12px rgba(217, 119, 6, 0.3);
+            transition: all 0.15s ease;
+        }
+        .btn-3d-amber:hover {
+            transform: translateY(-2px);
+        }
+        .btn-3d-amber:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #92400e;
+        }
+
+        .btn-3d-emerald {
+            background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+            box-shadow: 0 5px 0 #065f46, 0 8px 12px rgba(5, 150, 105, 0.3);
+            transition: all 0.15s ease;
+        }
+        .btn-3d-emerald:hover {
+            transform: translateY(-2px);
+        }
+        .btn-3d-emerald:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #065f46;
+        }
+
+        /* Custom Scrollbar inside phone screen */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f3e8ff;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #c084fc;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #9333ea;
+        }
+
+        /* Floating Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 3s ease-in-out infinite;
+        }
+
+        /* Pop-in Animation */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .animate-pop {
+            animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-2 sm:p-4 md:p-6">
+
+    <!-- Orientation Notice for Portrait Mobile Users -->
+    <div class="block sm:hidden bg-purple-900/90 text-white text-xs px-4 py-2 rounded-full mb-2 shadow-md text-center animate-bounce">
+        <i class="fas fa-rotate-right mr-1"></i> Xoay ngang điện thoại để trải nghiệm giao diện Samsung chuẩn nhất nhé!
+    </div>
+
+    <!-- SAMSUNG GALAXY LANDSCAPE DEVICE CONTAINER -->
+    <div class="samsung-frame w-full max-w-[1040px] h-[580px] sm:h-[600px] md:h-[620px] flex flex-col">
+        <!-- Hardware Buttons -->
+        <div class="phone-btn-vol"></div>
+        <div class="phone-btn-power"></div>
+
+        <!-- INNER SCREEN -->
+        <div class="samsung-screen w-full h-full flex flex-col relative">
+            <!-- Punch-Hole Front Camera -->
+            <div class="punch-hole-camera" title="Camera trước Samsung Galaxy"></div>
+
+            <!-- TOP STATUS BAR (One UI Style) -->
+            <header class="h-9 bg-purple-100/80 backdrop-blur-md border-b border-purple-200/80 px-8 flex items-center justify-between text-xs font-bold text-purple-900 shrink-0 z-20">
+                <div class="flex items-center gap-3">
+                    <span id="clock-display">17:57</span>
+                    <span class="bg-purple-200 text-purple-800 px-2 py-0.5 rounded-full text-[11px] flex items-center gap-1">
+                        <i class="fas fa-graduation-cap"></i> Lớp Hoa Ngữ Phồn Thể
+                    </span>
+                </div>
+
+                <!-- Center App Mini Title when not on Home -->
+                <div id="top-bar-title" class="hidden md:flex items-center gap-2 text-purple-800 font-extrabold tracking-wide">
+                    <span class="zh-text text-sm text-purple-700">又 A 又 B</span>
+                    <span class="text-pink-500">VS</span>
+                    <span class="zh-text text-sm text-pink-600">一邊 A 一邊 B</span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- Score Pill -->
+                    <div class="bg-amber-100 border border-amber-300 text-amber-800 px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-sm">
+                        <i class="fas fa-star text-amber-500"></i>
+                        <span id="score-counter">0</span> điểm
+                    </div>
+                    <!-- Sound Toggle -->
+                    <button id="sound-toggle-btn" onclick="toggleSound()" class="w-6 h-6 rounded-full bg-purple-200 hover:bg-purple-300 flex items-center justify-center text-purple-800 transition" title="Bật/Tắt âm thanh">
+                        <i id="sound-icon" class="fas fa-volume-up text-[11px]"></i>
+                    </button>
+                    <div class="flex items-center gap-1.5 text-purple-800">
+                        <i class="fas fa-wifi"></i>
+                        <i class="fas fa-signal"></i>
+                        <span>100%</span>
+                        <i class="fas fa-battery-full text-emerald-600"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- MAIN CONTENT VIEWPORT -->
+            <main id="app-viewport" class="flex-1 overflow-y-auto custom-scroll pl-8 pr-5 py-3 relative flex flex-col">
+                
+                <!-- ==================== 1. HOME SCREEN ==================== -->
+                <section id="view-home" class="h-full flex flex-col items-center justify-between py-2 animate-pop">
+                    <!-- Decorative Background Blobs -->
+                    <div class="absolute top-10 left-16 w-44 h-44 bg-purple-300/30 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="absolute bottom-10 right-16 w-52 h-52 bg-pink-300/30 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <!-- Top Hero Badge -->
+                    <div class="mt-1 flex items-center gap-2 bg-white/90 border border-purple-200 px-4 py-1.5 rounded-full shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700">🎓 Chuyên đề Ngữ pháp Hoa ngữ Sơ - Trung cấp (TBCL 1–2) 🇹🇼</span>
+                    </div>
+
+                    <!-- Main Title Card -->
+                    <div class="text-center max-w-2xl z-10 my-auto">
+                        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-purple-950 leading-tight mb-2">
+                            ✨ Phân biệt cấu trúc ✨
+                        </h1>
+                        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 my-3">
+                            <div class="bg-white border-2 border-purple-400 px-5 py-3 rounded-2xl shadow-lg animate-float">
+                                <span class="zh-text text-2xl sm:text-4xl font-black text-purple-700 tracking-wider">🍎 又 A 又 B ✏️</span>
+                                <p class="text-xs font-bold text-purple-500 mt-1">➕ Vừa A vừa B (Tính chất / Trạng thái)</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-600 to-pink-500 text-white font-black flex items-center justify-center shadow-md text-sm">
+                                ⚡VS⚡
+                            </div>
+                            <div class="bg-white border-2 border-pink-400 px-5 py-3 rounded-2xl shadow-lg animate-float" style="animation-delay: 0.5s;">
+                                <span class="zh-text text-2xl sm:text-4xl font-black text-pink-600 tracking-wider">🎧 一邊 A 一邊 B 🍔</span>
+                                <p class="text-xs font-bold text-pink-500 mt-1">🔄 Vừa A vừa B (Hành động song song)</p>
+                            </div>
+                        </div>
+                        <p class="text-sm sm:text-base text-purple-800/90 font-semibold max-w-xl mx-auto">
+                            👋 Chào các bạn sinh viên! Hãy cùng khám phá bí kíp phân biệt chuẩn xác hai cấu trúc "Vừa... vừa..." dễ nhầm lẫn nhất trong tiếng Trung Phồn thể nhé! 🚀
+                        </p>
+                    </div>
+
+                    <!-- Floating Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-3 z-10">
+                        <button onclick="navigateTo('theory')" class="btn-3d-purple text-white font-extrabold px-6 sm:px-8 py-3.5 rounded-2xl flex items-center gap-3 text-base sm:text-lg cursor-pointer">
+                            <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-xl">
+                                📖
+                            </span>
+                            <div class="text-left">
+                                <div>Giải thích cách dùng</div>
+                                <div class="text-[11px] font-normal text-purple-100">📊 Bảng so sánh & Ví dụ Phồn thể</div>
+                            </div>
+                        </button>
+
+                        <button onclick="openReadinessModal()" class="btn-3d-pink text-white font-extrabold px-6 sm:px-8 py-3.5 rounded-2xl flex items-center gap-3 text-base sm:text-lg cursor-pointer">
+                            <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-xl">
+                                🎮
+                            </span>
+                            <div class="text-left">
+                                <div>Luyện tập ngay</div>
+                                <div class="text-[11px] font-normal text-pink-100">🎯 4 dạng bài tập tương tác</div>
+                            </div>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- ==================== 2. THEORY / COMPARISON TABLE VIEW ==================== -->
+                <section id="view-theory" class="hidden h-full flex flex-col justify-between animate-pop">
+                    <!-- Header Bar -->
+                    <div class="flex items-center justify-between mb-2 shrink-0">
+                        <button onclick="navigateTo('home')" class="bg-white hover:bg-purple-100 text-purple-800 font-bold px-3.5 py-1.5 rounded-xl border border-purple-200 shadow-sm flex items-center gap-2 text-sm transition">
+                            <i class="fas fa-arrow-left"></i> 🏠 Trang chủ
+                        </button>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-purple-950 flex items-center gap-2">
+                            ⚖️ Bảng So Sánh Chi Tiết Cách Dùng
+                        </h2>
+                        <button onclick="openReadinessModal()" class="btn-3d-pink text-white font-bold px-4 py-1.5 rounded-xl text-sm flex items-center gap-1.5">
+                            <span>🎯 Luyện tập</span> <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Comparison Table Container -->
+                    <div class="flex-1 overflow-y-auto custom-scroll bg-white rounded-2xl border border-purple-200 shadow-sm p-3 space-y-3">
+                        <!-- Intro Box: Tại sao sinh viên Việt Nam hay nhầm? -->
+                        <div class="bg-gradient-to-r from-purple-50 via-fuchsia-50 to-pink-50 border border-purple-200 rounded-xl p-3 text-xs sm:text-sm">
+                            <div class="font-extrabold text-purple-950 flex items-center gap-2 mb-1">
+                                <span>📘</span>
+                                <span>《時代華語》Trình độ TBCL Level 1–2 (A1–A2): Tại sao sinh viên Việt Nam hay nhầm lẫn? 🤔</span>
+                            </div>
+                            <p class="text-slate-700 leading-relaxed">
+                                Trong tiếng Việt 🇻🇳, cả tính chất lẫn hành động đều dịch là <strong>「vừa... vừa...」</strong>. Điểm giống nhau là cả hai đều có quan hệ song song (並列關係), diễn tả 2 tình huống cùng lúc. Tuy nhiên, cần nhớ <strong>🔑 khẩu quyết cốt lõi (核心口訣)</strong>:
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+                                <div class="bg-white/90 border border-purple-200 rounded-lg px-3 py-1.5">
+                                    ➕ <span class="zh-text font-black text-purple-700">又 A 又 B</span> ➔ Nhấn mạnh <strong>tích lũy & cùng tồn tại</strong> (Không chỉ A, mà còn B).
+                                </div>
+                                <div class="bg-white/90 border border-pink-200 rounded-lg px-3 py-1.5">
+                                    🔄 <span class="zh-text font-black text-pink-600">一邊 A 一邊 B</span> ➔ Nhấn mạnh <strong>đồng thời & đang diễn ra</strong> (Hai hành động làm cùng lúc).
+                                </div>
+                            </div>
+                        </div>
+
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b-2 border-purple-200 text-sm">
+                                    <th class="p-2.5 bg-purple-50 text-purple-900 font-extrabold rounded-tl-xl w-[18%]">📌 3 Khác Biệt Lớn</th>
+                                    <th class="p-2.5 bg-purple-100/80 text-purple-800 font-extrabold w-[41%]">
+                                        ➕ <span class="zh-text text-lg text-purple-700">又 A 又 B</span> (Yòu A yòu B)
+                                    </th>
+                                    <th class="p-2.5 bg-pink-100/80 text-pink-800 font-extrabold rounded-tr-xl w-[41%]">
+                                        🔄 <span class="zh-text text-lg text-pink-600">一邊 A 一邊 B</span> (Yìbiān A yìbiān B)
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-purple-100 text-xs sm:text-sm">
+                                <!-- Row 1: Khác biệt 1 - Từ loại & Cấu trúc -->
+                                <tr class="hover:bg-purple-50/40">
+                                    <td class="p-2.5 font-extrabold text-purple-900 bg-purple-50/40">
+                                        1️⃣ Từ loại & Cấu trúc 🏷️<br>
+                                        <span class="text-[11px] font-semibold text-slate-500">(詞性與結構限制)</span>
+                                    </td>
+                                    <td class="p-2.5 text-slate-700 space-y-1.5">
+                                        <p>✅ Có thể kết hợp với <span class="bg-purple-100 text-purple-800 font-bold px-1.5 py-0.5 rounded">Tính từ</span>, <span class="bg-purple-100 text-purple-800 font-bold px-1.5 py-0.5 rounded">Động từ</span> hoặc <span class="bg-purple-100 text-purple-800 font-bold px-1.5 py-0.5 rounded">Cụm động từ</span>.</p>
+                                        <div class="bg-purple-50 p-2 rounded-xl border border-purple-100 space-y-1">
+                                            <p>🍎 <span class="text-[11px] font-bold text-purple-600">[Tính từ]</span> <span class="zh-text font-bold text-purple-950">這顆蘋果又大又甜。</span><br><span class="text-xs text-slate-500">Zhè kē píngguǒ yòu dà yòu tián. → Quả táo này vừa to vừa ngọt.</span></p>
+                                            <p>✏️ <span class="text-[11px] font-bold text-purple-600">[Tính từ]</span> <span class="zh-text font-bold text-purple-950">這支筆又便宜又好用。</span><br><span class="text-xs text-slate-500">Zhè zhī bǐ yòu piányí yòu hǎoyòng. → Cây bút này vừa rẻ vừa dễ dùng.</span></p>
+                                            <p>🧹 <span class="text-[11px] font-bold text-purple-600">[Cụm ĐT]</span> <span class="zh-text font-bold text-purple-950">他又整理房間又洗衣服。</span><br><span class="text-xs text-slate-500">Tā yòu zhěnglǐ fángjiān yòu xǐ yīfu. → Anh ấy vừa dọn phòng vừa giặt quần áo.</span></p>
+                                        </div>
+                                    </td>
+                                    <td class="p-2.5 text-slate-700 space-y-1.5">
+                                        <p>✅ Chỉ kết hợp với <span class="bg-pink-100 text-pink-800 font-bold px-1.5 py-0.5 rounded">Động từ</span> hoặc <span class="bg-pink-100 text-pink-800 font-bold px-1.5 py-0.5 rounded">Cụm động từ</span>. <strong>🚫 Tuyệt đối không dùng với tính từ!</strong></p>
+                                        <div class="bg-pink-50 p-2 rounded-xl border border-pink-100 space-y-1">
+                                            <p>🥤🍔 <span class="text-[11px] font-bold text-pink-600">[Động từ]</span> <span class="zh-text font-bold text-pink-950">他一邊喝飲料，一邊吃漢堡。</span><br><span class="text-xs text-slate-500">Tā yìbiān hē yǐnliào, yìbiān chī hànbǎo. → Anh ấy vừa uống nước vừa ăn hamburger.</span></p>
+                                            <p>🎒🎧 <span class="text-[11px] font-bold text-pink-600">[Cụm ĐT]</span> <span class="zh-text font-bold text-pink-950">他一邊整理書包一邊聽音樂。</span><br><span class="text-xs text-slate-500">Tā yìbiān zhěnglǐ shūbāo yìbiān tīng yīnyuè. → Bạn ấy vừa sắp xếp cặp sách vừa nghe nhạc.</span></p>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 2: Khác biệt 2 - Trọng tâm ngữ nghĩa -->
+                                <tr class="hover:bg-purple-50/40">
+                                    <td class="p-2.5 font-extrabold text-purple-900 bg-purple-50/40">
+                                        2️⃣ Trọng tâm ngữ nghĩa 🎯<br>
+                                        <span class="text-[11px] font-semibold text-slate-500">(語意重點不同)</span>
+                                    </td>
+                                    <td class="p-2.5 text-slate-700 space-y-1.5">
+                                        <p>✨ Nhấn mạnh <strong class="text-purple-700">2 đặc điểm hoặc hành động tích lũy, cùng tồn tại</strong> (không chỉ A, mà còn B).</p>
+                                        <div class="bg-purple-50 p-2 rounded-xl border border-purple-100 space-y-1">
+                                            <p>🪑 <span class="zh-text font-bold text-purple-950">這個桌子又實用又堅固。</span><span class="font-sans font-normal text-xs text-slate-500 block">Zhège zhuōzi yòu shíyòng yòu jiāngù. → Cái bàn này vừa thiết thực vừa chắc chắn.</span></p>
+                                            <p>🍜 <span class="zh-text font-bold text-purple-950">臺灣的菜又好吃又便宜。</span><span class="font-sans font-normal text-xs text-slate-500 block">Táiwān de cài yòu hǎochī yòu piányí. → Món ăn Đài Loan vừa ngon vừa rẻ.</span></p>
+                                        </div>
+                                    </td>
+                                    <td class="p-2.5 text-slate-700 space-y-1.5">
+                                        <p>⏱️ Nhấn mạnh <strong class="text-pink-600">2 hành động diễn ra đồng bộ</strong> trong cùng một khoảng thời gian.</p>
+                                        <div class="bg-pink-50 p-2 rounded-xl border border-pink-100 space-y-1">
+                                            <p>🚶🌸 <span class="zh-text font-bold text-pink-950">小明一邊走路一邊看路邊的花。</span><span class="font-sans font-normal text-xs text-slate-500 block">Xiǎomíng yìbiān zǒulù yìbiān kàn lùbiān de huā. → Tiểu Minh vừa đi bộ vừa ngắm hoa bên đường.</span></p>
+                                            <p>🍚📺 <span class="zh-text font-bold text-pink-950">妹妹一邊吃飯一邊看電視。</span><span class="font-sans font-normal text-xs text-slate-500 block">Mèimei yìbiān chīfàn yìbiān kàn diànshì. → Em gái vừa ăn cơm vừa xem tivi.</span></p>
+                                        </div>
+                                        <div class="text-xs bg-amber-50 border border-amber-200 rounded-lg p-1.5 text-amber-900">
+                                            💡 <strong>Hỏi nhanh đáp gọn 🎤💃:</strong> <span class="zh-text font-bold">「他又唱又跳」</span> (nhấn mạnh có 2 tài/hành động hát và nhảy) vs. <span class="zh-text font-bold">「他一邊唱歌一邊跳舞」</span> (nhấn mạnh ngay lúc này đang vừa hát vừa nhảy cùng lúc). Cả 2 câu đều đúng! 👍
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 3: Khác biệt 3 - Ngữ cảnh & Logic đời sống -->
+                                <tr class="hover:bg-purple-50/40">
+                                    <td class="p-2.5 font-extrabold text-purple-900 bg-purple-50/40">
+                                        3️⃣ Ngữ cảnh & Logic đời sống 🧠<br>
+                                        <span class="text-[11px] font-semibold text-slate-500">(適用情境與邏輯)</span>
+                                    </td>
+                                    <td class="p-2.5 text-slate-700">
+                                        <p class="font-bold text-purple-800 mb-1">🗓️ Thói quen hoặc việc không cần xảy ra cùng lúc:</p>
+                                        <div class="bg-purple-50 p-2 rounded-xl border border-purple-100">
+                                            <p>🍜🍚 <span class="zh-text font-bold text-purple-950">小張平時又吃麵又吃飯。</span></p>
+                                            <p class="text-xs text-slate-600 mt-0.5">Tiểu Trương bình thường vừa ăn mì vừa ăn cơm (nói về thói quen ăn uống, không nhất thiết ăn cùng một giây).</p>
+                                        </div>
+                                    </td>
+                                    <td class="p-2.5 text-slate-700">
+                                        <p class="font-bold text-pink-700 mb-1">🚴‍♂️ Hành động có thể thực hiện đồng thời theo logic:</p>
+                                        <div class="bg-pink-50 p-2 rounded-xl border border-pink-100 space-y-1">
+                                            <p class="text-xs"><span class="text-rose-600 font-bold">❌ Không tự nhiên:</span> <span class="zh-text">他一邊騎車一邊散步。</span> (Một người không thể vừa đạp xe 🚲 vừa đi bộ dạo 🚶).</p>
+                                            <p class="text-xs"><span class="text-emerald-600 font-bold">✅ Tự nhiên:</span> <span class="zh-text font-bold">他一邊騎車一邊聽音樂。</span> (Anh ấy vừa đạp xe 🚲 vừa nghe nhạc 🎧 – làm cùng lúc được).</p>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 4: 3 Lỗi sai thường gặp của sinh viên Việt Nam -->
+                                <tr class="hover:bg-rose-50/30">
+                                    <td class="p-2.5 font-extrabold text-rose-700 bg-rose-50/60">
+                                        ⚠️ 3 Lỗi sai sinh viên Việt hay gặp 🚨<br>
+                                        <span class="text-[11px] font-semibold text-rose-500">(常見偏誤診斷)</span>
+                                    </td>
+                                    <td colspan="2" class="p-2.5 text-slate-700 space-y-2 bg-rose-50/20">
+                                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                                            <div class="bg-white p-2 rounded-xl border border-rose-200">
+                                                <div class="font-extrabold text-rose-700 text-xs mb-1">🚫 Lỗi 1: Dùng nhầm tính từ với 一邊</div>
+                                                <p class="text-xs text-rose-600">❌ <span class="zh-text">這杯茶一邊好喝，一邊便宜。</span></p>
+                                                <p class="text-xs text-emerald-700 font-bold mt-0.5">✅ <span class="zh-text">這杯茶又好喝又便宜。</span> 🧋</p>
+                                            </div>
+                                            <div class="bg-white p-2 rounded-xl border border-rose-200">
+                                                <div class="font-extrabold text-rose-700 text-xs mb-1">💼 Lỗi 2: Hai trách nhiệm/nhu cầu song song</div>
+                                                <p class="text-xs text-rose-600">❌ <span class="zh-text">他一邊要工作，一邊要學中文，非常忙。</span></p>
+                                                <p class="text-xs text-emerald-700 font-bold mt-0.5">✅ <span class="zh-text">他又要工作，又要學中文，非常忙。</span> 📚</p>
+                                                <p class="text-[11px] text-slate-500 mt-0.5">Vì dịch sát "vừa phải đi làm, vừa phải học", thực chất là 2 nhu cầu/trách nhiệm cùng tồn tại.</p>
+                                            </div>
+                                            <div class="bg-white p-2 rounded-xl border border-rose-200">
+                                                <div class="font-extrabold text-rose-700 text-xs mb-1">🏃 Lỗi 3: Đang làm đồng thời lại dùng 又</div>
+                                                <p class="text-xs text-rose-600">❌ <span class="zh-text">小明又走著，又看路邊的花。</span></p>
+                                                <p class="text-xs text-emerald-700 font-bold mt-0.5">✅ <span class="zh-text">小明一邊走，一邊看路邊的花。</span> 🌻</p>
+                                                <p class="text-[11px] text-slate-500 mt-0.5">Muốn nhấn mạnh 2 hành động đang diễn ra cùng lúc phải dùng 一邊...一邊...</p>
+                                            </div>
+                                        </div>
+                                        <!-- Khởi động 3 phút -->
+                                        <div class="bg-purple-100/70 border border-purple-200 rounded-xl p-2 text-xs text-purple-950">
+                                            <strong>🗣️ Luyện nói khởi động 3 phút (課堂口頭練習) ⏱️:</strong>
+                                            <span class="ml-1">1) 🧋 Hỏi tính chất: <span class="zh-text font-bold">你覺得珍珠奶茶怎麼樣？</span> (又好喝又便宜) •</span>
+                                            <span class="ml-1">2) ✍️ Hỏi bận rộn/thói quen: <span class="zh-text font-bold">你每天晚上要做什麼？</span> (又要寫漢字，又要複習生詞) •</span>
+                                            <span class="ml-1">3) 🥪 Hỏi hành động đồng thời: <span class="zh-text font-bold">你吃早餐時會做什麼？</span> (一邊吃早餐，一邊聽中文歌)</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ==================== 3. PRACTICE HUB (4 MODES) ==================== -->
+                <section id="view-practice-hub" class="hidden h-full flex flex-col justify-between animate-pop">
+                    <div class="flex items-center justify-between mb-2">
+                        <button onclick="navigateTo('home')" class="bg-white hover:bg-purple-100 text-purple-800 font-bold px-3.5 py-1.5 rounded-xl border border-purple-200 shadow-sm flex items-center gap-2 text-sm transition">
+                            <i class="fas fa-home"></i> 🏠 Trang chủ
+                        </button>
+                        <div class="text-center">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-purple-950">🎮 Trung Tâm Luyện Tập Thực Chiến 🎯</h2>
+                            <p class="text-xs text-purple-700 font-semibold">Chọn 1 trong 4 dạng bài tập bên dưới để chinh phục điểm tối đa! 🏆</p>
+                        </div>
+                        <button onclick="navigateTo('theory')" class="bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold px-3.5 py-1.5 rounded-xl text-sm flex items-center gap-1.5 transition">
+                            📖 Xem lại lý thuyết
+                        </button>
+                    </div>
+
+                    <!-- 4 Exercise Cards Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-auto py-1">
+                        <!-- Mode 1 -->
+                        <div onclick="startQuiz(1)" class="bg-white hover:bg-purple-50/80 border-2 border-purple-200 hover:border-purple-500 rounded-2xl p-4 shadow-md cursor-pointer transition transform hover:-translate-y-1 flex items-center gap-4 group">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-md group-hover:scale-110 transition">
+                                🧩
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-purple-600 bg-purple-100 px-2 py-0.5 rounded-md">📘 Dạng 1 • Ôn tập lý thuyết</span>
+                                    <span id="badge-mode-1" class="text-xs font-bold text-slate-400">6 câu</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-extrabold text-purple-950 mt-1">🔗 Tập Nối & Phân Tích Ngữ Cảnh</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Nối cách dùng đúng và xác định ngữ cảnh nào dùng <span class="zh-text font-bold">又...又...</span> hay <span class="zh-text font-bold">一邊...一邊...</span>.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mode 2 -->
+                        <div onclick="startQuiz(2)" class="bg-white hover:bg-pink-50/80 border-2 border-pink-200 hover:border-pink-500 rounded-2xl p-4 shadow-md cursor-pointer transition transform hover:-translate-y-1 flex items-center gap-4 group">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-md group-hover:scale-110 transition">
+                                ✍️
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-pink-600 bg-pink-100 px-2 py-0.5 rounded-md">🎯 Dạng 2 • Trắc nghiệm A, B, C</span>
+                                    <span id="badge-mode-2" class="text-xs font-bold text-slate-400">6 câu</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-extrabold text-purple-950 mt-1">📝 Điền Từ Vào Ô Trống</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Chọn đáp án đúng (A, B, C) hoàn thành câu tiếng Trung Phồn thể chuẩn ngữ pháp.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mode 3 -->
+                        <div onclick="startQuiz(3)" class="bg-white hover:bg-amber-50/80 border-2 border-amber-200 hover:border-amber-500 rounded-2xl p-4 shadow-md cursor-pointer transition transform hover:-translate-y-1 flex items-center gap-4 group">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-2xl shrink-0 shadow-md group-hover:scale-110 transition">
+                                📖
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">🔍 Dạng 3 • Đọc hiểu ngắn</span>
+                                    <span id="badge-mode-3" class="text-xs font-bold text-slate-400">4 câu</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-extrabold text-purple-950 mt-1">📰 Đọc Hiểu Đoạn Văn (<100 chữ)</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Đọc đoạn hội thoại/kể chuyện ngắn Phồn thể và trả lời câu hỏi đọc hiểu.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mode 4 -->
+                        <div onclick="startQuiz(4)" class="bg-white hover:bg-emerald-50/80 border-2 border-emerald-200 hover:border-emerald-500 rounded-2xl p-4 shadow-md cursor-pointer transition transform hover:-translate-y-1 flex items-center gap-4 group">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-md group-hover:scale-110 transition">
+                                🌐
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">💬 Dạng 4 • Luyện dịch thuật</span>
+                                    <span id="badge-mode-4" class="text-xs font-bold text-slate-400">5 câu</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-extrabold text-purple-950 mt-1">🔄 Tập Dịch Trung - Việt</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Tự gõ bản dịch tiếng Việt của 5 câu Phồn thể và đối chiếu với đáp án chuẩn.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Tip -->
+                    <div class="bg-purple-100/80 border border-purple-200 rounded-xl px-4 py-2 flex items-center justify-between text-xs text-purple-900">
+                        <span>💡 <strong>Mẹo học tốt:</strong> Đọc to từng câu Phồn thể theo Pinyin để ghi nhớ ngữ điệu tự nhiên nhé! 🗣️</span>
+                        <span class="font-bold text-purple-700">Chúc bạn học vui! 🌟</span>
+                    </div>
+                </section>
+
+                <!-- ==================== 2. THEORY / COMPARISON TABLE VIEW ==================== -->
+                <section id="view-theory" class="hidden h-full flex flex-col justify-between animate-pop">
+                    <!-- Header Bar -->
+                    <div class="flex items-center justify-between mb-2 shrink-0">
+                        <button onclick="navigateTo('home')" class="bg-white hover:bg-purple-100 text-purple-800 font-bold px-3.5 py-1.5 rounded-xl border border-purple-200 shadow-sm flex items-center gap-2 text-sm transition">
+                            <i class="fas fa-arrow-left"></i> Trang chủ
+                        </button>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-purple-950 flex items-center gap-2">
+                            <i class="fas fa-scale-balanced text-purple-600"></i> Bảng So Sánh Chi Tiết Cách Dùng
+                        </h2>
+                        <button onclick="openReadinessModal()" class="btn-3d-pink text-white font-bold px-4 py-1.5 rounded-xl text-sm flex items-center gap-1.5">
+                            <span>Luyện tập</span> <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Comparison Table Container -->
+                    <div class="flex-1 overflow-y-auto custom-scroll bg-white rounded-2xl border border-purple-200 shadow-sm p-3 space-y-3">
+                        <!-- Intro Box: Tại sao sinh viên Việt Nam hay nhầm? -->
+                        <div class="bg-gradient-to-r from-purple-50 via-fuchsia-50 to-pink-50 border border-purple-200 rounded-xl p-3 text-xs sm:text-sm">
+                            <div class="font-extrabold text-purple-950 flex items-center gap-2 mb-1">
+                                <i class="fas fa-book-bookmark text-purple-600"></i>
+                                <span>《時代華語》Trình độ TBCL Level 1–2 (A1–A2): Tại sao sinh viên Việt Nam hay nhầm lẫn?</span>
+                            </div>
+                            <p class="text-slate-700 leading-relaxed">
+                                Trong tiếng Việt, cả tính chất lẫn hành động đều dịch là <strong>「vừa... vừa...」</strong>. Điểm giống nhau là cả hai đều có quan hệ song song (並列關係), diễn tả 2 tình huống cùng lúc. Tuy nhiên, cần nhớ <strong>khẩu quyết cốt lõi (核心口訣)</strong>:
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+                                <div class="bg-white/90 border border-purple-200 rounded-lg px-3 py-1.5">
+                                    <span class="zh-text font-black text-purple-700">又 A 又 B</span> ➔ Nhấn mạnh <strong>tích lũy & cùng tồn tại</strong> (Không chỉ A, mà còn B).
+                                </div>
+                                <div class="bg-white/90 border border-pink-200 rounded-lg px-3 py-1.5">
+                                    <span class="zh-text font-black text-pink-600">一邊 A 一邊 B</span> ➔ Nhấn mạnh <strong>đồng thời & đang diễn ra</strong> (Hai hành động làm cùng lúc).
+                                </div>
+                            </div>
+                        </div>
+
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b-2 border-purple-200 text-sm">
+                                    <th class="p-2.5 bg-purple-50 text-purple-900 font-extrabold rounded-tl-xl w-[18%]">3 Khác Biệt Lớn</th>
+                                    <th class="p-2.5 bg-purple-100/80 text-purple-800 font-extrabold w-[41%]">
+                                        <span class="zh-text text-lg text-purple-700">又 A 又 B</span> (Yòu A yòu B)
+                                    </th>
+                                    <th class="p-2.5 bg-pink-100/80 text-pink-800 font-extrabold rounded-tr-xl w-[41%]">
+                                        <span class="zh-text text-lg text-pink-600">一邊 A 一邊 B</span> (Yìbiān A yìbiān B)
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-purple-100 text-xs sm:text-sm">
+                                <!-- Row 1: Khác biệt 1 - Từ loại & Cấu trúc -->
+                                <tr class="hover:bg-purple-50/40">
+                                    <td class="p-2.5 font-extrabold text-purple-900 bg-purple-50/40">
+                                        1️⃣ Từ loại & Cấu trúc<br>
+                                        <span class="text-[11px] font-semibold text-slate-500">(詞性與結構限制)</span>
+                                    </td>
+                                    <td class="p-2.5 text-slate-700 space-y-1.5">
+                                        <p>Có thể kết hợp với <span class="bg-purple-100 text-purple-800 font-bold px-1.5 py-0.5 rounded">Tính từ</span>, <span class="bg-purple-100 text-purple-800 font-bold px-1.5 py-0.5 rounded">Động từ</span> hoặc <span class="bg-purple-100 text-purple-800 font-bold px-1.5 py-0.5 rounded">Cụm động từ</span>.</p>
+                                        <div class="bg-purple-50 p-2 rounded-xl border border-purple-100 space-y-1">
+                                            <p><span class="text-[11px] font-bold text-purple-600">[Tính từ]</span> <span class="zh-text font-bold text-purple-950">這顆蘋果又大又甜。</span><br><span class="text-xs text-slate-500">Zhè kē píngguǒ yòu dà yòu tián. → Quả táo này vừa to vừa ngọt.</span></p>
+                                            <p><span class="text-[11px] font-bold text-purple-600">[Tính từ]</span> <span class="zh-text font-bold text-purple-950">這支筆又便宜又好用。</span><br><span class="text-xs text-slate-500">Zhè zhī bǐ yòu piányí yòu hǎoyòng. → Cây bút này vừa rẻ vừa dễ dùng.</span></p>
+                                            <p><span class="text-[11px] font-bold text-purple-600">[Cụm ĐT]</span> <span class="zh-text font-bold text-purple-950">他又整理房間又洗衣服。</span><br><span class="text-xs text-slate-500">Tā yòu zhěnglǐ fángjiān yòu xǐ yīfu. → Anh ấy vừa dọn phòng vừa giặt quần áo.</span></p>
+                                        </div>
+                                    </td>
+                                    <td class="p-2.5 text-slate-700 space-y-1.5">
+                                        <p>Chỉ kết hợp với <span class="bg-pink-100 text-pink-800 font-bold px-1.5 py-0.5 rounded">Động từ</span> hoặc <span class="bg-pink-100 text-pink-800 font-bold px-1.5 py-0.5 rounded">Cụm động từ</span>. <strong>Tuyệt đối không dùng với tính từ!</strong></p>
+                                        <div class="bg-pink-50 p-2 rounded-xl border border-pink-100 space-y-1">
+                                            <p><span class="text-[11px] font-bold text-pink-600">[Động từ]</span> <span class="zh-text font-bold text-pink-950">他一邊喝飲料，一邊吃漢堡。</span><br><span class="text-xs text-slate-500">Tā yìbiān hē yǐnliào, yìbiān chī hànbǎo. → Anh ấy vừa uống nước vừa ăn hamburger.</span></p>
+                                            <p><span class="text-[11px] font-bold text-pink-600">[Cụm ĐT]</span> <span class="zh-text font-bold text-pink-950">他一邊整理書包一邊聽音樂。</span><br><span class="text-xs text-slate-500">Tā yìbiān zhěnglǐ shūbāo yìbiān tīng yīnyuè. → Bạn ấy vừa sắp xếp cặp sách vừa nghe nhạc.</span></p>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 2: Khác biệt 2 - Trọng tâm ngữ nghĩa -->
+                                <tr class="hover:bg-purple-50/40">
+                                    <td class="p-2.5 font-extrabold text-purple-900 bg-purple-50/40">
+                                        2️⃣ Trọng tâm ngữ nghĩa<br>
+                                        <span class="text-[11px] font-semibold text-slate-500">(語意重點不同)</span>
+                                    </td>
+                                    <td class="p-2.5 text-slate-700 space-y-1.5">
+                                        <p>Nhấn mạnh <strong class="text-purple-700">2 đặc điểm hoặc hành động tích lũy, cùng tồn tại</strong> (không chỉ A, mà còn B).</p>
+                                        <div class="bg-purple-50 p-2 rounded-xl border border-purple-100 space-y-1">
+                                            <p class="zh-text font-bold text-purple-950">這個桌子又實用又堅固。<span class="font-sans font-normal text-xs text-slate-500 block">Zhège zhuōzi yòu shíyòng yòu jiāngù. → Cái bàn này vừa thiết thực vừa chắc chắn.</span></p>
+                                            <p class="zh-text font-bold text-purple-950">臺灣的菜又好吃又便宜。<span class="font-sans font-normal text-xs text-slate-500 block">Táiwān de cài yòu hǎochī yòu piányí. → Món ăn Đài Loan vừa ngon vừa rẻ.</span></p>
+                                        </div>
+                                    </td>
+                                    <td class="p-2.5 text-slate-700 space-y-1.5">
+                                        <p>Nhấn mạnh <strong class="text-pink-600">2 hành động diễn ra đồng bộ</strong> trong cùng một khoảng thời gian.</p>
+                                        <div class="bg-pink-50 p-2 rounded-xl border border-pink-100 space-y-1">
+                                            <p class="zh-text font-bold text-pink-950">小明一邊走路一邊看路邊的花。<span class="font-sans font-normal text-xs text-slate-500 block">Xiǎomíng yìbiān zǒulù yìbiān kàn lùbiān de huā. → Tiểu Minh vừa đi bộ vừa ngắm hoa bên đường.</span></p>
+                                            <p class="zh-text font-bold text-pink-950">妹妹一邊吃飯一邊看電視。<span class="font-sans font-normal text-xs text-slate-500 block">Mèimei yìbiān chīfàn yìbiān kàn diànshì. → Em gái vừa ăn cơm vừa xem tivi.</span></p>
+                                        </div>
+                                        <div class="text-xs bg-amber-50 border border-amber-200 rounded-lg p-1.5 text-amber-900">
+                                            💡 <strong>Hỏi nhanh đáp gọn:</strong> <span class="zh-text font-bold">「他又唱又跳」</span> (nhấn mạnh có 2 tài/hành động hát và nhảy) vs. <span class="zh-text font-bold">「他一邊唱歌一邊跳舞」</span> (nhấn mạnh ngay lúc này đang vừa hát vừa nhảy cùng lúc). Cả 2 câu đều đúng!
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 3: Khác biệt 3 - Ngữ cảnh & Logic đời sống -->
+                                <tr class="hover:bg-purple-50/40">
+                                    <td class="p-2.5 font-extrabold text-purple-900 bg-purple-50/40">
+                                        3️⃣ Ngữ cảnh & Logic đời sống<br>
+                                        <span class="text-[11px] font-semibold text-slate-500">(適用情境與邏輯)</span>
+                                    </td>
+                                    <td class="p-2.5 text-slate-700">
+                                        <p class="font-bold text-purple-800 mb-1">Thói quen hoặc việc không cần xảy ra cùng lúc:</p>
+                                        <div class="bg-purple-50 p-2 rounded-xl border border-purple-100">
+                                            <p class="zh-text font-bold text-purple-950">小張平時又吃麵又吃飯。</p>
+                                            <p class="text-xs text-slate-600 mt-0.5">Tiểu Trương bình thường vừa ăn mì vừa ăn cơm (nói về thói quen ăn uống, không nhất thiết ăn cùng một giây).</p>
+                                        </div>
+                                    </td>
+                                    <td class="p-2.5 text-slate-700">
+                                        <p class="font-bold text-pink-700 mb-1">Hành động có thể thực hiện đồng thời theo logic:</p>
+                                        <div class="bg-pink-50 p-2 rounded-xl border border-pink-100 space-y-1">
+                                            <p class="text-xs"><span class="text-rose-600 font-bold">❌ Không tự nhiên:</span> <span class="zh-text">他一邊騎車一邊散步。</span> (Một người không thể vừa đạp xe vừa đi bộ dạo).</p>
+                                            <p class="text-xs"><span class="text-emerald-600 font-bold">✅ Tự nhiên:</span> <span class="zh-text font-bold">他一邊騎車一邊聽音樂。</span> (Anh ấy vừa đạp xe vừa nghe nhạc – làm cùng lúc được).</p>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 4: 3 Lỗi sai thường gặp của sinh viên Việt Nam -->
+                                <tr class="hover:bg-rose-50/30">
+                                    <td class="p-2.5 font-extrabold text-rose-700 bg-rose-50/60">
+                                        ⚠️ 3 Lỗi sai sinh viên Việt hay gặp<br>
+                                        <span class="text-[11px] font-semibold text-rose-500">(常見偏誤診斷)</span>
+                                    </td>
+                                    <td colspan="2" class="p-2.5 text-slate-700 space-y-2 bg-rose-50/20">
+                                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                                            <div class="bg-white p-2 rounded-xl border border-rose-200">
+                                                <div class="font-extrabold text-rose-700 text-xs mb-1">Lỗi 1: Dùng nhầm tính từ với 一邊</div>
+                                                <p class="text-xs text-rose-600"><i class="fas fa-times-circle"></i> <span class="zh-text">這杯茶一邊好喝，一邊便宜。</span></p>
+                                                <p class="text-xs text-emerald-700 font-bold mt-0.5"><i class="fas fa-check-circle"></i> <span class="zh-text">這杯茶又好喝又便宜。</span></p>
+                                            </div>
+                                            <div class="bg-white p-2 rounded-xl border border-rose-200">
+                                                <div class="font-extrabold text-rose-700 text-xs mb-1">Lỗi 2: Hai trách nhiệm/nhu cầu song song</div>
+                                                <p class="text-xs text-rose-600"><i class="fas fa-times-circle"></i> <span class="zh-text">他一邊要工作，一邊要學中文，非常忙。</span></p>
+                                                <p class="text-xs text-emerald-700 font-bold mt-0.5"><i class="fas fa-check-circle"></i> <span class="zh-text">他又要工作，又要學中文，非常忙。</span></p>
+                                                <p class="text-[11px] text-slate-500 mt-0.5">Vì dịch sát "vừa phải đi làm, vừa phải học", thực chất là 2 nhu cầu/trách nhiệm cùng tồn tại.</p>
+                                            </div>
+                                            <div class="bg-white p-2 rounded-xl border border-rose-200">
+                                                <div class="font-extrabold text-rose-700 text-xs mb-1">Lỗi 3: Đang làm đồng thời lại dùng 又</div>
+                                                <p class="text-xs text-rose-600"><i class="fas fa-times-circle"></i> <span class="zh-text">小明又走著，又看路邊的花。</span></p>
+                                                <p class="text-xs text-emerald-700 font-bold mt-0.5"><i class="fas fa-check-circle"></i> <span class="zh-text">小明一邊走，一邊看路邊的花。</span></p>
+                                                <p class="text-[11px] text-slate-500 mt-0.5">Muốn nhấn mạnh 2 hành động đang diễn ra cùng lúc phải dùng 一邊...一邊...</p>
+                                            </div>
+                                        </div>
+                                        <!-- Khởi động 3 phút -->
+                                        <div class="bg-purple-100/70 border border-purple-200 rounded-xl p-2 text-xs text-purple-950">
+                                            <strong>🗣️ Luyện nói khởi động 3 phút (課堂口頭練習):</strong>
+                                            <span class="ml-1">1) Hỏi tính chất: <span class="zh-text font-bold">你覺得珍珠奶茶怎麼樣？</span> (又好喝又便宜) •</span>
+                                            <span class="ml-1">2) Hỏi bận rộn/thói quen: <span class="zh-text font-bold">你每天晚上要做什麼？</span> (又要寫漢字，又要複習生詞) •</span>
+                                            <span class="ml-1">3) Hỏi hành động đồng thời: <span class="zh-text font-bold">你吃早餐時會做什麼？</span> (一邊吃早餐，一邊聽中文歌)</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ==================== 3. PRACTICE HUB (4 MODES) ==================== -->
+                <section id="view-practice-hub" class="hidden h-full flex flex-col justify-between animate-pop">
+                    <div class="flex items-center justify-between mb-2">
+                        <button onclick="navigateTo('home')" class="bg-white hover:bg-purple-100 text-purple-800 font-bold px-3.5 py-1.5 rounded-xl border border-purple-200 shadow-sm flex items-center gap-2 text-sm transition">
+                            <i class="fas fa-home"></i> Trang chủ
+                        </button>
+                        <div class="text-center">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-purple-950">Trung Tâm Luyện Tập Thực Chiến</h2>
+                            <p class="text-xs text-purple-700 font-semibold">Chọn 1 trong 4 dạng bài tập bên dưới để chinh phục điểm tối đa!</p>
+                        </div>
+                        <button onclick="navigateTo('theory')" class="bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold px-3.5 py-1.5 rounded-xl text-sm flex items-center gap-1.5 transition">
+                            <i class="fas fa-book"></i> Xem lại lý thuyết
+                        </button>
+                    </div>
+
+                    <!-- 4 Exercise Cards Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-auto py-1">
+                        <!-- Mode 1 -->
+                        <div onclick="startQuiz(1)" class="bg-white hover:bg-purple-50/80 border-2 border-purple-200 hover:border-purple-500 rounded-2xl p-4 shadow-md cursor-pointer transition transform hover:-translate-y-1 flex items-center gap-4 group">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-md group-hover:scale-110 transition">
+                                <i class="fas fa-link"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-purple-600 bg-purple-100 px-2 py-0.5 rounded-md">Dạng 1 • Ôn tập lý thuyết</span>
+                                    <span id="badge-mode-1" class="text-xs font-bold text-slate-400">6 câu</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-extrabold text-purple-950 mt-1">Tập Nối & Phân Tích Ngữ Cảnh</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Nối cách dùng đúng và xác định ngữ cảnh nào dùng <span class="zh-text font-bold">又...又...</span> hay <span class="zh-text font-bold">一邊...一邊...</span>.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mode 2 -->
+                        <div onclick="startQuiz(2)" class="bg-white hover:bg-pink-50/80 border-2 border-pink-200 hover:border-pink-500 rounded-2xl p-4 shadow-md cursor-pointer transition transform hover:-translate-y-1 flex items-center gap-4 group">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-md group-hover:scale-110 transition">
+                                <i class="fas fa-pen-to-square"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-pink-600 bg-pink-100 px-2 py-0.5 rounded-md">Dạng 2 • Trắc nghiệm A, B, C</span>
+                                    <span id="badge-mode-2" class="text-xs font-bold text-slate-400">6 câu</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-extrabold text-purple-950 mt-1">Điền Từ Vào Ô Trống</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Chọn đáp án đúng (A, B, C) hoàn thành câu tiếng Trung Phồn thể chuẩn ngữ pháp.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mode 3 -->
+                        <div onclick="startQuiz(3)" class="bg-white hover:bg-amber-50/80 border-2 border-amber-200 hover:border-amber-500 rounded-2xl p-4 shadow-md cursor-pointer transition transform hover:-translate-y-1 flex items-center gap-4 group">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-2xl shrink-0 shadow-md group-hover:scale-110 transition">
+                                <i class="fas fa-book-reader"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">Dạng 3 • Đọc hiểu ngắn</span>
+                                    <span id="badge-mode-3" class="text-xs font-bold text-slate-400">4 câu</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-extrabold text-purple-950 mt-1">Đọc Hiểu Đoạn Văn (<100 chữ)</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Đọc đoạn hội thoại/kể chuyện ngắn Phồn thể và trả lời câu hỏi đọc hiểu.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mode 4 -->
+                        <div onclick="startQuiz(4)" class="bg-white hover:bg-emerald-50/80 border-2 border-emerald-200 hover:border-emerald-500 rounded-2xl p-4 shadow-md cursor-pointer transition transform hover:-translate-y-1 flex items-center gap-4 group">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-md group-hover:scale-110 transition">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">Dạng 4 • Luyện dịch thuật</span>
+                                    <span id="badge-mode-4" class="text-xs font-bold text-slate-400">5 câu</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-extrabold text-purple-950 mt-1">Tập Dịch Trung - Việt</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Tự gõ bản dịch tiếng Việt của 5 câu Phồn thể và đối chiếu với đáp án chuẩn.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Tip -->
+                    <div class="bg-purple-100/80 border border-purple-200 rounded-xl px-4 py-2 flex items-center justify-between text-xs text-purple-900">
+                        <span><i class="fas fa-sparkles text-amber-500 mr-1.5"></i> <strong>Mẹo học tốt:</strong> Đọc to từng câu Phồn thể theo Pinyin để ghi nhớ ngữ điệu tự nhiên nhé!</span>
+                        <span class="font-bold text-purple-700">Chúc bạn học vui!</span>
+                    </div>
+                </section>
+
+                <!-- ==================== 4. ACTIVE EXERCISE VIEW ==================== -->
+                <section id="view-exercise" class="hidden h-full flex flex-col justify-between animate-pop">
+                    <!-- Exercise Top Bar -->
+                    <div class="flex items-center justify-between mb-2 shrink-0">
+                        <button onclick="navigateTo('practice-hub')" class="bg-white hover:bg-purple-100 text-purple-800 font-bold px-3 py-1.5 rounded-xl border border-purple-200 shadow-sm flex items-center gap-1.5 text-xs sm:text-sm transition">
+                            <i class="fas fa-th-large"></i> Đổi dạng bài
+                        </button>
+
+                        <div class="flex items-center gap-2">
+                            <span id="exercise-mode-title" class="font-extrabold text-purple-950 text-sm sm:text-base">Dạng 1: Ôn tập lý thuyết</span>
+                            <span id="exercise-progress-pill" class="bg-purple-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">1 / 6</span>
+                        </div>
+
+                        <button onclick="navigateTo('theory')" class="bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold px-3 py-1.5 rounded-xl text-xs sm:text-sm transition">
+                            <i class="fas fa-lightbulb text-amber-500 mr-1"></i> Gợi ý bảng
+                        </button>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full h-2 bg-purple-200 rounded-full overflow-hidden mb-2.5 shrink-0">
+                        <div id="exercise-progress-bar" class="h-full bg-gradient-to-r from-purple-600 to-pink-500 transition-all duration-300" style="width: 16%"></div>
+                    </div>
+
+                    <!-- Dynamic Question & Feedback Workspace -->
+                    <div id="exercise-workspace" class="flex-1 overflow-y-auto custom-scroll flex flex-col justify-between gap-2.5">
+                        <!-- Injected dynamically via JS -->
+                    </div>
+                </section>
+
+                <!-- ==================== 5. SUMMARY / COMPLETION VIEW ==================== -->
+                <section id="view-summary" class="hidden h-full flex flex-col items-center justify-center text-center animate-pop">
+                    <div class="bg-white border-2 border-purple-300 rounded-3xl p-6 max-w-lg w-full shadow-xl">
+                        <div class="w-16 h-16 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-500 flex items-center justify-center text-3xl mx-auto mb-3 animate-bounce">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h2 id="summary-title" class="text-2xl font-extrabold text-purple-950">Hoàn thành xuất sắc!</h2>
+                        <p id="summary-subtitle" class="text-sm text-purple-700 font-semibold mt-1">Bạn đã hoàn thành phần luyện tập này.</p>
+                        
+                        <div class="bg-purple-50 rounded-2xl p-4 my-4 border border-purple-200 flex justify-around">
+                            <div>
+                                <div class="text-xs text-slate-500 font-bold uppercase">Số câu đúng</div>
+                                <div id="summary-correct" class="text-2xl font-black text-emerald-600">5/6</div>
+                            </div>
+                            <div class="w-px bg-purple-200"></div>
+                            <div>
+                                <div class="text-xs text-slate-500 font-bold uppercase">Tổng điểm tích lũy</div>
+                                <div id="summary-total-score" class="text-2xl font-black text-amber-500">120</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center gap-3 mt-2">
+                            <button onclick="navigateTo('practice-hub')" class="btn-3d-purple text-white font-bold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                                <i class="fas fa-list-check"></i> Chọn dạng bài khác
+                            </button>
+                            <button onclick="retryCurrentMode()" class="btn-3d-pink text-white font-bold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                                <i class="fas fa-rotate-right"></i> Làm lại dạng này
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- BOTTOM NAVIGATION GESTURE BAR (Samsung One UI Style) -->
+            <footer class="h-6 bg-purple-100/70 border-t border-purple-200/60 flex items-center justify-center gap-12 text-purple-700/70 text-[11px] shrink-0">
+                <button onclick="navigateTo('practice-hub')" class="hover:text-purple-950 transition px-3" title="Danh sách bài tập"><i class="fas fa-bars"></i></button>
+                <button onclick="navigateTo('home')" class="hover:text-purple-950 transition px-4" title="Màn hình chính"><i class="far fa-square"></i></button>
+                <button onclick="goBack()" class="hover:text-purple-950 transition px-3" title="Quay lại"><i class="fas fa-chevron-left"></i></button>
+            </footer>
+
+            <!-- ==================== READINESS CONFIRMATION MODAL ==================== -->
+            <div id="readiness-modal" class="hidden absolute inset-0 bg-purple-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                <div class="bg-white border-2 border-purple-300 rounded-3xl p-6 max-w-md w-full shadow-2xl text-center animate-pop">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-3xl mx-auto mb-3">
+                        🤔
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-purple-950 leading-snug">
+                        Bạn đã xem và nắm chắc cách dùng và sẵn sàng luyện tập chưa? 🚀
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2">
+                        Nếu chưa chắc chắn, bạn có thể xem lại bảng so sánh <span class="zh-text font-bold text-purple-700">又...又...</span> và <span class="zh-text font-bold text-pink-600">一邊...一邊...</span> bất cứ lúc nào! 📖
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-5">
+                        <button onclick="closeReadinessModal(); navigateTo('theory');" class="w-full sm:w-auto bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold px-4 py-2.5 rounded-xl text-sm transition">
+                            📖 Xem lại lý thuyết
+                        </button>
+                        <button onclick="closeReadinessModal(); navigateTo('practice-hub');" class="w-full sm:w-auto btn-3d-pink text-white font-extrabold px-5 py-2.5 rounded-xl text-sm">
+                            ✅ Đã sẵn sàng!
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC & DATA ==================== -->
+    <script>
+        /* ---------------- 1. AUDIO ENGINE (TONE.JS) ---------------- */
+        let soundEnabled = true;
+        let synth = null;
+
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -8;
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const now = Tone.now();
+                if (type === 'click') {
+                    synth.triggerAttackRelease("C5", "32n", now);
+                } else if (type === 'correct') {
+                    // Cheerful ascending major arpeggio
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.08);
+                    synth.triggerAttackRelease("G5", "16n", now + 0.16);
+                    synth.triggerAttackRelease("C6", "8n", now + 0.24);
+                } else if (type === 'wrong') {
+                    // Gentle soft low tone
+                    synth.triggerAttackRelease("E3", "8n", now);
+                    synth.triggerAttackRelease("Eb3", "4n", now + 0.12);
+                } else if (type === 'complete') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "8n", now);
+                    synth.triggerAttackRelease(["F5", "A5", "C6"], "8n", now + 0.2);
+                    synth.triggerAttackRelease(["G5", "B5", "D6", "G6"], "4n", now + 0.4);
+                }
+            } catch (e) {
+                console.warn("Audio playback skipped:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = soundEnabled ? 'fas fa-volume-up text-[11px]' : 'fas fa-volume-mute text-[11px] text-rose-600';
+            if (soundEnabled) playSound('click');
+        }
+
+        /* ---------------- 2. ENCOURAGEMENT & PRAISE MESSAGES ---------------- */
+        const PRAISE_MESSAGES = [
+            "Tuyệt vời! Bạn nắm vững ngữ pháp quá! 🎉",
+            "Xuất sắc! Đúng chuẩn giáo sư Hoa ngữ tương lai! 🌟",
+            "Quá đỉnh! Bạn phân biệt cực kỳ chính xác! 👏",
+            "Chính xác 100%! Tiếp tục phát huy phong độ nhé! 🚀",
+            "Giỏi lắm! Câu này không làm khó được bạn rồi! 💯"
+        ];
+
+        const ENCOURAGE_MESSAGES = [
+            "Cố lên nhé! Sai một chút giúp mình nhớ lâu hơn đấy! 💪",
+            "Suýt đúng rồi! Đọc kỹ phần giải thích bên dưới để rút kinh nghiệm nha! 🌱",
+            "Đừng nản lòng! Hai cấu trúc này rất dễ nhầm, xem giải thích là hiểu ngay! ✨",
+            "Chưa chính xác rồi, nhưng không sao cả, mình thử lại ở câu sau nhé! 🌸"
+        ];
+
+        function getRandomPraise() {
+            return PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+        }
+
+        function getRandomEncourage() {
+            return ENCOURAGE_MESSAGES[Math.floor(Math.random() * ENCOURAGE_MESSAGES.length)];
+        }
+
+        /* ---------------- 3. QUESTION BANK (TBCL LEVEL 1–2 / TRADITIONAL CHINESE) ---------------- */
+        const QUIZ_DATA = {
+            // DẠNG 1: Ôn tập lý thuyết (Tập nối cách dùng & Chọn cấu trúc theo ngữ cảnh)
+            1: [
+                {
+                    type: "match",
+                    prompt: "🧩 Tập nối lý thuyết (TBCL 1–2): Nối đặc điểm ngữ pháp bên trái với cấu trúc tương ứng bên phải!",
+                    pairs: [
+                        { id: "p1", left: "➕ Nhấn mạnh tích lũy & cùng tồn tại (Tính từ, ĐT hoặc Cụm ĐT)", right: "又 A 又 B" },
+                        { id: "p2", left: "🔄 Nhấn mạnh 2 hành động diễn ra đồng thời (Chỉ dùng Động từ)", right: "一邊 A 一邊 B" },
+                        { id: "p3", left: "💼 Diễn tả 2 trách nhiệm/nhu cầu hoặc thói quen không cần cùng lúc", right: "又 A 又 B" },
+                        { id: "p4", left: "🎒 Ví dụ: ...整理書包...聽音樂 (vừa xếp cặp sách vừa nghe nhạc)", right: "一邊 A 一邊 B" }
+                    ],
+                    explanation: "💡 <strong>Khẩu quyết 《時代華語》:</strong> <span class='zh-text font-bold'>又 A 又 B</span> nhấn mạnh tích lũy & cùng tồn tại (dùng được cho tính từ, động từ, thói quen, nhu cầu); còn <span class='zh-text font-bold'>一邊 A 一邊 B</span> chỉ nối động từ diễn ra đồng bộ cùng một lúc."
+                },
+                {
+                    type: "context",
+                    prompt: "💼 Ngữ cảnh 1: Bạn muốn nói 'Anh ấy vừa phải đi làm, vừa phải học tiếng Trung, vô cùng bận' (hai trách nhiệm/nhu cầu cùng tồn tại). Câu nào đúng?",
+                    options: [
+                        { id: "A", text: "他又要工作，又要學中文，非常忙。" },
+                        { id: "B", text: "他一邊要工作，一邊要學中文，非常忙。" }
+                    ],
+                    answer: "A",
+                    explanation: "🚨 <strong>Tránh lỗi sai phổ biến của SV Việt Nam:</strong> Đây là hai nhu cầu/trách nhiệm cùng đè lên anh ấy (không phải hành động làm cùng một giây), nên bắt buộc dùng <span class='zh-text font-bold'>又要工作，又要學中文</span>."
+                },
+                {
+                    type: "context",
+                    prompt: "✏️ Ngữ cảnh 2: Bạn muốn khen 'Cây bút này vừa rẻ vừa dễ dùng' (2 tính từ miêu tả đặc điểm). Bạn chọn câu nào?",
+                    options: [
+                        { id: "A", text: "這支筆一邊便宜一邊好用。" },
+                        { id: "B", text: "這支筆又便宜又好用。" }
+                    ],
+                    answer: "B",
+                    explanation: "📌 <strong>Giải thích:</strong> <span class='zh-text'>便宜</span> (rẻ) và <span class='zh-text'>好用</span> (dễ dùng) đều là tính từ. Cấu trúc <span class='zh-text font-bold'>一邊...一邊...</span> tuyệt đối không đi với tính từ!"
+                },
+                {
+                    type: "match",
+                    prompt: "🌟 Tập nối ngữ cảnh đời sống: Nối tình huống thực tế với câu tiếng Trung Phồn thể chuẩn nhất!",
+                    pairs: [
+                        { id: "p1", left: "🍎 Quả táo này vừa to vừa ngọt (2 tính chất cùng tồn tại)", right: "這顆蘋果又大又甜" },
+                        { id: "p2", left: "🥤 Anh ấy vừa uống nước ngọt vừa ăn hamburger (2 hành động đồng thời)", right: "他一邊喝飲料，一邊吃漢堡" },
+                        { id: "p3", left: "🍜 Tiểu Trương bình thường vừa ăn mì vừa ăn cơm (thói quen ăn uống)", right: "小張平時又吃麵又吃飯" },
+                        { id: "p4", left: "🚲 Anh ấy vừa đạp xe vừa nghe nhạc (logic đời sống hợp lý)", right: "他一邊騎車一邊聽音樂" }
+                    ],
+                    explanation: "🧠 <strong>Ghi nhớ logic đời sống:</strong> Thói quen không nhất thiết làm cùng lúc (<span class='zh-text'>平時又吃麵又吃飯</span>) dùng <span class='zh-text'>又...又...</span>; hành động làm đồng thời (<span class='zh-text'>騎車、聽音樂</span>) dùng <span class='zh-text'>一邊...一邊...</span>."
+                },
+                {
+                    type: "context",
+                    prompt: "✍️ Ngữ cảnh 3: Giáo viên hỏi: '你每天晚上要做什麼？' (Tối nào bạn cũng bận làm 2 việc: viết chữ Hán và ôn từ mới). Bạn trả lời thế nào?",
+                    options: [
+                        { id: "A", text: "我又要寫漢字，又要複習生詞。" },
+                        { id: "B", text: "我一邊寫漢字，一邊複習生詞。" }
+                    ],
+                    answer: "A",
+                    explanation: "📚 <strong>Giải thích:</strong> Viết chữ Hán và ôn tập từ mới là 2 nhiệm vụ học tập tích lũy trong buổi tối (không phải tay viết chữ miệng đọc từ mới cùng một giây), nên dùng <span class='zh-text font-bold'>又要寫漢字，又要複習生詞</span>."
+                },
+                {
+                    type: "context",
+                    prompt: "🚶🌻 Ngữ cảnh 4: Bạn thấy Tiểu Minh đang vừa đi bộ vừa ngắm hoa bên đường ngay lúc này. Câu nào diễn tả chính xác nhất?",
+                    options: [
+                        { id: "A", text: "小明又走著，又看路邊的花。" },
+                        { id: "B", text: "小明一邊走路一邊看路邊的花。" }
+                    ],
+                    answer: "B",
+                    explanation: "⏱️ <strong>Giải thích:</strong> Muốn nhấn mạnh hai hành động <span class='zh-text'>走路</span> (đi bộ) và <span class='zh-text'>看路邊的花</span> (ngắm hoa bên đường) đang diễn ra đồng thời cùng một lúc, phải dùng <span class='zh-text font-bold'>一邊...一邊...</span>."
+                }
+            ],
+
+            // DẠNG 2: Điền từ vào ô trống (A, B, C) - Từ vựng chuẩn TBCL Level 1-2
+            2: [
+                {
+                    sentence: "🪑 這個桌子______實用______堅固，買的人很多。",
+                    pinyin: "Zhège zhuōzi ______ shíyòng ______ jiāngù, mǎi de rén hěn duō.",
+                    translation: "Cái bàn này vừa thiết thực vừa chắc chắn, người mua rất nhiều.",
+                    options: [
+                        { key: "A", text: "又 ...... 又" },
+                        { key: "B", text: "一邊 ...... 一邊" },
+                        { key: "C", text: "雖然 ...... 但是" }
+                    ],
+                    answer: "A",
+                    explanation: "✅ <strong>Đáp án đúng: A (又...又...)</strong><br>Vì <span class='zh-text'>實用</span> (thiết thực) và <span class='zh-text'>堅固</span> (chắc chắn) đều là tính từ chỉ đặc điểm cùng tồn tại của cái bàn."
+                },
+                {
+                    sentence: "🍚📺 妹妹每天晚上都喜歡______吃飯______看電視。",
+                    pinyin: "Mèimei měitiān wǎnshàng dōu xǐhuān ______ chīfàn ______ kàn diànshì.",
+                    translation: "Em gái mỗi tối đều thích vừa ăn cơm vừa xem tivi.",
+                    options: [
+                        { key: "A", text: "又 ...... 又" },
+                        { key: "B", text: "一邊 ...... 一邊" },
+                        { key: "C", text: "因為 ...... 所以" }
+                    ],
+                    answer: "B",
+                    explanation: "✅ <strong>Đáp án đúng: B (一邊...一邊...)</strong><br>Vì <span class='zh-text'>吃飯</span> (ăn cơm) và <span class='zh-text'>看電視</span> (xem tivi) là 2 hành động diễn ra đồng thời trong cùng một khoảng thời gian."
+                },
+                {
+                    sentence: "🧋 這杯珍珠奶茶______好喝______便宜，我們再買兩杯吧！",
+                    pinyin: "Zhè bēi zhēnzhū nǎichá ______ hǎohē ______ piányí, wǒmen zài mǎi liǎng bēi ba!",
+                    translation: "Ly trà sữa trân châu này vừa ngon vừa rẻ, chúng mình mua thêm hai ly nữa nhé!",
+                    options: [
+                        { key: "A", text: "一邊 ...... 一邊" },
+                        { key: "B", text: "不但 ...... 甚至" },
+                        { key: "C", text: "又 ...... 又" }
+                    ],
+                    answer: "C",
+                    explanation: "✅ <strong>Đáp án đúng: C (又...又...)</strong><br><span class='zh-text'>好喝</span> (ngon - đồ uống) và <span class='zh-text'>便宜</span> (rẻ) là 2 tính từ. Không bao giờ nói <span class='zh-text'>一邊好喝一邊便宜</span>."
+                },
+                {
+                    sentence: "🥪🎵 他每天早上都______吃早餐，______聽中文歌。",
+                    pinyin: "Tā měitiān zǎoshang dōu ______ chī zǎocān, ______ tīng Zhōngwén gē.",
+                    translation: "Anh ấy mỗi sáng đều vừa ăn sáng, vừa nghe nhạc tiếng Trung.",
+                    options: [
+                        { key: "A", text: "一邊 ...... 一邊" },
+                        { key: "B", text: "又 ...... 又" },
+                        { key: "C", text: "越 ...... 越" }
+                    ],
+                    answer: "A",
+                    explanation: "✅ <strong>Đáp án đúng: A (一邊...一邊...)</strong><br><span class='zh-text'>吃早餐</span> (ăn sáng) và <span class='zh-text'>聽中文歌</span> (nghe nhạc Hoa) là 2 hành động có thể thực hiện song song cùng lúc."
+                },
+                {
+                    sentence: "🍜🍚 小張平時______吃麵______吃飯，什麼都喜歡吃。",
+                    pinyin: "Xiǎo Zhāng píngshí ______ chī miàn ______ chī fàn, shénme dōu xǐhuān chī.",
+                    translation: "Tiểu Trương bình thường vừa ăn mì vừa ăn cơm, món gì cũng thích ăn.",
+                    options: [
+                        { key: "A", text: "一邊 ...... 一邊" },
+                        { key: "B", text: "又 ...... 又" },
+                        { key: "C", text: "或者 ...... 或者" }
+                    ],
+                    answer: "B",
+                    explanation: "✅ <strong>Đáp án đúng: B (又...又...)</strong><br>Đây là nói về thói quen ăn uống hằng ngày (<span class='zh-text'>平時</span>), không nhất thiết ăn mì và ăn cơm cùng một lúc nên dùng <span class='zh-text'>又...又...</span>."
+                },
+                {
+                    sentence: "🧹👕 大明週末在家很忙，他______整理房間______洗衣服。",
+                    pinyin: "Dàmíng zhōumò zàijiā hěn máng, tā ______ zhěnglǐ fángjiān ______ xǐ yīfu.",
+                    translation: "Cuối tuần Đại Minh ở nhà rất bận, anh ấy vừa dọn phòng vừa giặt quần áo.",
+                    options: [
+                        { key: "A", text: "一邊 ...... 一邊" },
+                        { key: "B", text: "雖然 ...... 可是" },
+                        { key: "C", text: "又 ...... 又" }
+                    ],
+                    answer: "C",
+                    explanation: "✅ <strong>Đáp án đúng: C (又...又...)</strong><br>Dọn phòng (<span class='zh-text'>整理房間</span>) và giặt quần áo (<span class='zh-text'>洗衣服</span>) là hai việc nối tiếp/tích lũy khiến Đại Minh bận rộn, dùng <span class='zh-text'>又...又...</span> để nhấn mạnh sự tích lũy công việc."
+                }
+            ],
+
+            // DẠNG 2: Điền từ vào ô trống (A, B, C) - Từ vựng chuẩn TBCL Level 1-2
+            2: [
+                {
+                    sentence: "這個桌子______實用______堅固，買的人很多。",
+                    pinyin: "Zhège zhuōzi ______ shíyòng ______ jiāngù, mǎi de rén hěn duō.",
+                    translation: "Cái bàn này vừa thiết thực vừa chắc chắn, người mua rất nhiều.",
+                    options: [
+                        { key: "A", text: "又 ...... 又" },
+                        { key: "B", text: "一邊 ...... 一邊" },
+                        { key: "C", text: "雖然 ...... 但是" }
+                    ],
+                    answer: "A",
+                    explanation: "<strong>Đáp án đúng: A (又...又...)</strong><br>Vì <span class='zh-text'>實用</span> (thiết thực) và <span class='zh-text'>堅固</span> (chắc chắn) đều là tính từ chỉ đặc điểm cùng tồn tại của cái bàn."
+                },
+                {
+                    sentence: "妹妹每天晚上都喜歡______吃飯______看電視。",
+                    pinyin: "Mèimei měitiān wǎnshàng dōu xǐhuān ______ chīfàn ______ kàn diànshì.",
+                    translation: "Em gái mỗi tối đều thích vừa ăn cơm vừa xem tivi.",
+                    options: [
+                        { key: "A", text: "又 ...... 又" },
+                        { key: "B", text: "一邊 ...... 一邊" },
+                        { key: "C", text: "因為 ...... 所以" }
+                    ],
+                    answer: "B",
+                    explanation: "<strong>Đáp án đúng: B (一邊...一邊...)</strong><br>Vì <span class='zh-text'>吃飯</span> (ăn cơm) và <span class='zh-text'>看電視</span> (xem tivi) là 2 hành động diễn ra đồng thời trong cùng một khoảng thời gian."
+                },
+                {
+                    sentence: "這杯珍珠奶茶______好喝______便宜，我們再買兩杯吧！",
+                    pinyin: "Zhè bēi zhēnzhū nǎichá ______ hǎohē ______ piányí, wǒmen zài mǎi liǎng bēi ba!",
+                    translation: "Ly trà sữa trân châu này vừa ngon vừa rẻ, chúng mình mua thêm hai ly nữa nhé!",
+                    options: [
+                        { key: "A", text: "一邊 ...... 一邊" },
+                        { key: "B", text: "不但 ...... 甚至" },
+                        { key: "C", text: "又 ...... 又" }
+                    ],
+                    answer: "C",
+                    explanation: "<strong>Đáp án đúng: C (又...又...)</strong><br><span class='zh-text'>好喝</span> (ngon - đồ uống) và <span class='zh-text'>便宜</span> (rẻ) là 2 tính từ. Không bao giờ nói <span class='zh-text'>一邊好喝一邊便宜</span>."
+                },
+                {
+                    sentence: "他每天早上都______吃早餐，______聽中文歌。",
+                    pinyin: "Tā měitiān zǎoshang dōu ______ chī zǎocān, ______ tīng Zhōngwén gē.",
+                    translation: "Anh ấy mỗi sáng đều vừa ăn sáng, vừa nghe nhạc tiếng Trung.",
+                    options: [
+                        { key: "A", text: "一邊 ...... 一邊" },
+                        { key: "B", text: "又 ...... 又" },
+                        { key: "C", text: "越 ...... 越" }
+                    ],
+                    answer: "A",
+                    explanation: "<strong>Đáp án đúng: A (一邊...一邊...)</strong><br><span class='zh-text'>吃早餐</span> (ăn sáng) và <span class='zh-text'>聽中文歌</span> (nghe nhạc Hoa) là 2 hành động có thể thực hiện song song cùng lúc."
+                },
+                {
+                    sentence: "小張平時______吃麵______吃飯，什麼都喜歡吃。",
+                    pinyin: "Xiǎo Zhāng píngshí ______ chī miàn ______ chī fàn, shénme dōu xǐhuān chī.",
+                    translation: "Tiểu Trương bình thường vừa ăn mì vừa ăn cơm, món gì cũng thích ăn.",
+                    options: [
+                        { key: "A", text: "一邊 ...... 一邊" },
+                        { key: "B", text: "又 ...... 又" },
+                        { key: "C", text: "或者 ...... 或者" }
+                    ],
+                    answer: "B",
+                    explanation: "<strong>Đáp án đúng: B (又...又...)</strong><br>Đây là nói về thói quen ăn uống hằng ngày (<span class='zh-text'>平時</span>), không nhất thiết ăn mì và ăn cơm cùng một lúc nên dùng <span class='zh-text'>又...又...</span>."
+                },
+                {
+                    sentence: "大明週末在家很忙，他______整理房間______洗衣服。",
+                    pinyin: "Dàmíng zhōumò zàijiā hěn máng, tā ______ zhěnglǐ fángjiān ______ xǐ yīfu.",
+                    translation: "Cuối tuần Đại Minh ở nhà rất bận, anh ấy vừa dọn phòng vừa giặt quần áo.",
+                    options: [
+                        { key: "A", text: "一邊 ...... 一邊" },
+                        { key: "B", text: "雖然 ...... 可是" },
+                        { key: "C", text: "又 ...... 又" }
+                    ],
+                    answer: "C",
+                    explanation: "<strong>Đáp án đúng: C (又...又...)</strong><br>Dọn phòng (<span class='zh-text'>整理房間</span>) và giặt quần áo (<span class='zh-text'>洗衣服</span>) là hai việc nối tiếp/tích lũy khiến Đại Minh bận rộn, dùng <span class='zh-text'>又...又...</span> để nhấn mạnh sự tích lũy công việc."
+                }
+            ],
+
+            // DẠNG 3: Đọc hiểu đoạn văn ngắn (<100 chữ) - Từ vựng TBCL 1-2
+            3: [
+                {
+                    passage: "今天是週末，小明不用去學校。早上他先吃早餐，然後<span class='text-purple-700 font-bold'>又整理房間又洗衣服</span>。下午天氣很好，他去公園<span class='text-pink-600 font-bold'>一邊騎車一邊聽音樂</span>，覺得非常舒服。",
+                    wordCount: "65 chữ",
+                    question: "下午小明在公園做什麼？",
+                    options: [
+                        { key: "A", text: "一邊騎車一邊散步" },
+                        { key: "B", text: "一邊騎車一邊聽音樂" },
+                        { key: "C", text: "又整理房間又洗衣服" }
+                    ],
+                    answer: "B",
+                    explanation: "<strong>Giải thích:</strong> Đoạn văn nêu rõ buổi chiều Tiểu Minh ra công viên <span class='zh-text font-bold'>「一邊騎車一邊聽音樂」</span> (vừa đạp xe vừa nghe nhạc)."
+                },
+                {
+                    passage: "學校旁邊開了一家新餐廳，那裡的臺灣菜<span class='text-purple-700 font-bold'>又好吃又便宜</span>。中午的時候，很多學生喜歡去那裡，<span class='text-pink-600 font-bold'>一邊吃飯一邊聊天</span>。",
+                    wordCount: "56 chữ",
+                    question: "這家新餐廳的臺灣菜怎麼樣？",
+                    options: [
+                        { key: "A", text: "又貴又難吃" },
+                        { key: "B", text: "又好吃又便宜" },
+                        { key: "C", text: "又大又甜" }
+                    ],
+                    answer: "B",
+                    explanation: "<strong>Giải thích:</strong> Câu đầu tiên cho biết: <span class='zh-text font-bold'>「那裡的臺灣菜又好吃又便宜」</span> (Món ăn Đài Loan ở đó vừa ngon vừa rẻ)."
+                },
+                {
+                    passage: "我的朋友是越南留學生，他現在在臺灣念書。他每天都很忙，<span class='text-purple-700 font-bold'>又要工作，又要學中文</span>。晚上他常常在圖書館<span class='text-pink-600 font-bold'>一邊看書一邊寫筆記</span>。",
+                    wordCount: "64 chữ",
+                    question: "為什麼我的越南朋友每天都很忙？",
+                    options: [
+                        { key: "A", text: "因為他又要工作，又要學中文" },
+                        { key: "B", text: "因為他一邊騎車一邊聽音樂" },
+                        { key: "C", text: "因為他的書包又大又重" }
+                    ],
+                    answer: "A",
+                    explanation: "<strong>Giải thích:</strong> Trong bài có câu: <span class='zh-text font-bold'>「他每天都很忙，又要工作，又要學中文。」</span> (Cậu ấy ngày nào cũng bận, vừa phải đi làm vừa phải học tiếng Trung)."
+                },
+                {
+                    passage: "媽媽昨天去市場買了很多水果。這顆蘋果<span class='text-purple-700 font-bold'>又大又甜</span>，我非常喜歡吃。妹妹在客廳裡<span class='text-pink-600 font-bold'>一邊吃蘋果一邊看電視</span>，非常開心。",
+                    wordCount: "58 chữ",
+                    question: "妹妹在客廳裡做什麼？",
+                    options: [
+                        { key: "A", text: "一邊整理書包一邊聽音樂" },
+                        { key: "B", text: "一邊吃蘋果一邊看電視" },
+                        { key: "C", text: "又寫漢字又複習生詞" }
+                    ],
+                    answer: "B",
+                    explanation: "<strong>Giải thích:</strong> Câu cuối đoạn văn viết: <span class='zh-text font-bold'>「妹妹在客廳裡一邊吃蘋果一邊看電視」</span> (Em gái ở phòng khách vừa ăn táo vừa xem tivi)."
+                }
+            ],
+
+            // DẠNG 4: Tập dịch (Trung - Việt) 5 câu chuẩn giáo án TBCL 1-2
+            4: [
+                {
+                    chinese: "這顆蘋果又大又甜，這支筆又便宜又好用。",
+                    pinyin: "Zhè kē píngguǒ yòu dà yòu tián, zhè zhī bǐ yòu piányí yòu hǎoyòng.",
+                    reference: "Quả táo này vừa to vừa ngọt, cây bút này vừa rẻ vừa dễ dùng.",
+                    keywords: ["táo", "to", "ngọt", "bút", "rẻ"],
+                    note: "Cấu trúc <span class='zh-text font-bold'>又...又...</span> nối các tính từ cùng sắc thái khen ngợi: <span class='zh-text'>大/甜</span> (to/ngọt) và <span class='zh-text'>便宜/好用</span> (rẻ/dễ dùng)."
+                },
+                {
+                    chinese: "他一邊喝飲料，一邊吃漢堡。",
+                    pinyin: "Tā yìbiān hē yǐnliào, yìbiān chī hànbǎo.",
+                    reference: "Anh ấy vừa uống nước ngọt (đồ uống), vừa ăn hamburger.",
+                    keywords: ["uống", "vừa", "ăn"],
+                    note: "Cấu trúc <span class='zh-text font-bold'>一邊...一邊...</span> diễn tả 2 hành động diễn ra đồng thời: <span class='zh-text'>喝飲料</span> (uống đồ uống) và <span class='zh-text'>吃漢堡</span> (ăn hamburger)."
+                },
+                {
+                    chinese: "他又要工作，又要學中文，非常忙。",
+                    pinyin: "Tā yòu yào gōngzuò, yòu yào xué Zhōngwén, fēicháng máng.",
+                    reference: "Anh ấy vừa phải đi làm, vừa phải học tiếng Trung, vô cùng bận rộn.",
+                    keywords: ["làm", "học", "tiếng trung", "bận"],
+                    note: "Diễn tả hai trách nhiệm/nhu cầu cùng tồn tại nên dùng <span class='zh-text font-bold'>又要...又要...</span> (tránh dùng nhầm sang 一邊...一邊...)."
+                },
+                {
+                    chinese: "小明一邊走路一邊看路邊的花。",
+                    pinyin: "Xiǎomíng yìbiān zǒulù yìbiān kàn lùbiān de huā.",
+                    reference: "Tiểu Minh vừa đi bộ vừa ngắm hoa bên đường.",
+                    keywords: ["đi bộ", "vừa", "hoa"],
+                    note: "Hai hành động <span class='zh-text'>走路</span> (đi bộ) và <span class='zh-text'>看路邊的花</span> (ngắm hoa bên đường) đang diễn ra đồng thời cùng một lúc."
+                },
+                {
+                    chinese: "這個桌子又實用又堅固，臺灣的菜又好吃又便宜。",
+                    pinyin: "Zhège zhuōzi yòu shíyòng yòu jiāngù, Táiwān de cài yòu hǎochī yòu piányí.",
+                    reference: "Cái bàn này vừa thiết thực vừa chắc chắn, món ăn Đài Loan vừa ngon vừa rẻ.",
+                    keywords: ["bàn", "chắc chắn", "ngon", "rẻ"],
+                    note: "<span class='zh-text font-bold'>又實用又堅固</span> và <span class='zh-text font-bold'>又好吃又便宜</span> đều dùng để miêu tả hai tính chất tốt cùng tồn tại."
+                }
+            ]
+        };
+
+        /* ---------------- 4. APPLICATION STATE ---------------- */
+        let currentView = 'home';
+        let viewHistory = ['home'];
+        let totalScore = 0;
+
+        let activeMode = 1;
+        let currentQuestionIndex = 0;
+        let modeCorrectCount = 0;
+        let questionAnswered = false;
+
+        // Matching state for Mode 1
+        let selectedLeftId = null;
+        let matchedPairs = {}; // { leftId: rightText }
+
+        /* ---------------- 5. NAVIGATION & CLOCK ---------------- */
+        function updateClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('clock-display').textContent = `${hh}:${mm}`;
+        }
+        setInterval(updateClock, 10000);
+        updateClock();
+
+        function navigateTo(viewName) {
+            playSound('click');
+            const sections = ['home', 'theory', 'practice-hub', 'exercise', 'summary'];
+            sections.forEach(sec => {
+                const el = document.getElementById(`view-${sec}`);
+                if (el) el.classList.add('hidden');
+            });
+
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Show or hide top-bar mini title
+            const topTitle = document.getElementById('top-bar-title');
+            if (viewName === 'home') {
+                topTitle.classList.add('hidden');
+            } else {
+                topTitle.classList.remove('hidden');
+            }
+
+            if (viewHistory[viewHistory.length - 1] !== viewName) {
+                viewHistory.push(viewName);
+            }
+            currentView = viewName;
+        }
+
+        function goBack() {
+            if (viewHistory.length > 1) {
+                viewHistory.pop();
+                const prev = viewHistory[viewHistory.length - 1];
+                navigateTo(prev);
+            } else {
+                navigateTo('home');
+            }
+        }
+
+        function openReadinessModal() {
+            playSound('click');
+            document.getElementById('readiness-modal').classList.remove('hidden');
+        }
+
+        function closeReadinessModal() {
+            playSound('click');
+            document.getElementById('readiness-modal').classList.add('hidden');
+        }
+
+        function addScore(points) {
+            totalScore += points;
+            document.getElementById('score-counter').textContent = totalScore;
+        }
+
+        /* ---------------- 6. EXERCISE ENGINE ---------------- */
+        function startQuiz(mode) {
+            activeMode = mode;
+            currentQuestionIndex = 0;
+            modeCorrectCount = 0;
+            navigateTo('exercise');
+            renderCurrentQuestion();
+        }
+
+        function retryCurrentMode() {
+            startQuiz(activeMode);
+        }
+
+        function renderCurrentQuestion() {
+            questionAnswered = false;
+            selectedLeftId = null;
+            matchedPairs = {};
+
+            const questions = QUIZ_DATA[activeMode];
+            const total = questions.length;
+            const q = questions[currentQuestionIndex];
+
+            // Update Header & Progress Bar
+            const modeTitles = {
+                1: "Dạng 1: Ôn tập lý thuyết & Ngữ cảnh",
+                2: "Dạng 2: Điền từ vào ô trống",
+                3: "Dạng 3: Đọc hiểu đoạn văn ngắn",
+                4: "Dạng 4: Tập dịch Trung - Việt"
+            };
+            document.getElementById('exercise-mode-title').textContent = modeTitles[activeMode];
+            document.getElementById('exercise-progress-pill').textContent = `${currentQuestionIndex + 1} / ${total}`;
+            document.getElementById('exercise-progress-bar').style.width = `${((currentQuestionIndex + 1) / total) * 100}%`;
+
+            const workspace = document.getElementById('exercise-workspace');
+            workspace.innerHTML = '';
+
+            if (activeMode === 1) {
+                if (q.type === 'match') {
+                    renderMatchingQuestion(q, workspace);
+                } else {
+                    renderContextQuestion(q, workspace);
+                }
+            } else if (activeMode === 2) {
+                renderFillBlankQuestion(q, workspace);
+            } else if (activeMode === 3) {
+                renderReadingQuestion(q, workspace);
+            } else if (activeMode === 4) {
+                renderTranslationQuestion(q, workspace);
+            }
+        }
+
+        /* --- RENDERER: MODE 1A (MATCHING) --- */
+        function renderMatchingQuestion(q, container) {
+            // Shuffle right side options for variety
+            const rightOptions = [...q.pairs].map(p => p.right).sort(() => Math.random() - 0.5);
+
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl border border-purple-200 p-3.5 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-extrabold uppercase text-purple-600 bg-purple-100 px-2.5 py-0.5 rounded-full">
+                            <i class="fas fa-puzzle-piece mr-1"></i> Bài tập nối cặp
+                        </span>
+                        <span class="text-xs text-slate-500 font-semibold">Bấm 1 ô bên trái, sau đó bấm ô tương ứng bên phải</span>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-extrabold text-purple-950 mb-3">${q.prompt}</h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="matching-board">
+                        <!-- Left Column -->
+                        <div class="space-y-2" id="match-left-col">
+                            ${q.pairs.map((p, idx) => `
+                                <button id="left-${p.id}" onclick="selectMatchLeft('${p.id}')" 
+                                    class="w-full text-left p-2.5 rounded-xl border-2 border-purple-200 bg-purple-50/50 hover:bg-purple-100 text-xs sm:text-sm font-bold text-slate-800 transition flex items-center justify-between">
+                                    <span>${idx + 1}. ${p.left}</span>
+                                    <span id="badge-${p.id}" class="text-[11px] font-extrabold text-purple-700 bg-white px-2 py-0.5 rounded-md border border-purple-200 hidden"></span>
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="space-y-2" id="match-right-col">
+                            ${rightOptions.map((rText, idx) => `
+                                <button onclick="selectMatchRight('${rText.replace(/'/g, "\\'")}')" 
+                                    class="w-full text-center p-2.5 rounded-xl border-2 border-pink-200 bg-pink-50/50 hover:bg-pink-100 zh-text text-sm sm:text-base font-extrabold text-pink-700 transition shadow-sm">
+                                    ${rText}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="mt-3 flex justify-end">
+                        <button id="check-match-btn" onclick="checkMatchingAnswer()" disabled
+                            class="bg-slate-300 text-slate-500 font-extrabold px-5 py-2 rounded-xl text-sm transition cursor-not-allowed">
+                            Kiểm tra kết quả (0/${q.pairs.length})
+                        </button>
+                    </div>
+                </div>
+                <div id="feedback-box" class="hidden"></div>
+            `;
+        }
+
+        function selectMatchLeft(leftId) {
+            if (questionAnswered) return;
+            playSound('click');
+            selectedLeftId = leftId;
+
+            // Highlight selected left button
+            const q = QUIZ_DATA[1][currentQuestionIndex];
+            q.pairs.forEach(p => {
+                const btn = document.getElementById(`left-${p.id}`);
+                if (p.id === leftId) {
+                    btn.classList.add('border-purple-600', 'bg-purple-200/80', 'ring-2', 'ring-purple-400');
+                } else {
+                    btn.classList.remove('border-purple-600', 'bg-purple-200/80', 'ring-2', 'ring-purple-400');
+                }
+            });
+        }
+
+        function selectMatchRight(rightText) {
+            if (questionAnswered) return;
+            const q = QUIZ_DATA[1][currentQuestionIndex];
+
+            // If no left item selected yet, auto-select the first unmatched left item
+            if (!selectedLeftId) {
+                const firstUnmatched = q.pairs.find(p => !matchedPairs[p.id]);
+                if (firstUnmatched) {
+                    selectedLeftId = firstUnmatched.id;
+                } else {
+                    return;
+                }
+            }
+
+            playSound('click');
+            matchedPairs[selectedLeftId] = rightText;
+
+            // Update badge on left button
+            const badge = document.getElementById(`badge-${selectedLeftId}`);
+            badge.textContent = rightText;
+            badge.classList.remove('hidden');
+
+            const leftBtn = document.getElementById(`left-${selectedLeftId}`);
+            leftBtn.classList.remove('border-purple-600', 'bg-purple-200/80', 'ring-2', 'ring-purple-400');
+            leftBtn.classList.add('border-emerald-400', 'bg-emerald-50');
+
+            // Move selection automatically to next unmatched item
+            const nextUnmatched = q.pairs.find(p => !matchedPairs[p.id]);
+            selectedLeftId = nextUnmatched ? nextUnmatched.id : null;
+            if (selectedLeftId) {
+                selectMatchLeft(selectedLeftId);
+            }
+
+            // Update check button state
+            const count = Object.keys(matchedPairs).length;
+            const checkBtn = document.getElementById('check-match-btn');
+            checkBtn.textContent = `Kiểm tra kết quả (${count}/${q.pairs.length})`;
+            if (count === q.pairs.length) {
+                checkBtn.disabled = false;
+                checkBtn.className = "btn-3d-purple text-white font-extrabold px-5 py-2 rounded-xl text-sm cursor-pointer";
+            }
+        }
+
+        function checkMatchingAnswer() {
+            if (questionAnswered) return;
+            questionAnswered = true;
+
+            const q = QUIZ_DATA[1][currentQuestionIndex];
+            let allCorrect = true;
+
+            q.pairs.forEach(p => {
+                const leftBtn = document.getElementById(`left-${p.id}`);
+                const badge = document.getElementById(`badge-${p.id}`);
+                if (matchedPairs[p.id] === p.right) {
+                    leftBtn.className = "w-full text-left p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-100 text-xs sm:text-sm font-bold text-emerald-950 flex items-center justify-between";
+                    badge.className = "text-[11px] font-extrabold text-white bg-emerald-600 px-2 py-0.5 rounded-md zh-text";
+                } else {
+                    allCorrect = false;
+                    leftBtn.className = "w-full text-left p-2.5 rounded-xl border-2 border-rose-500 bg-rose-100 text-xs sm:text-sm font-bold text-rose-950 flex items-center justify-between";
+                    badge.innerHTML = `<span class="line-through opacity-70 mr-1">${matchedPairs[p.id]}</span> → ${p.right}`;
+                    badge.className = "text-[11px] font-extrabold text-white bg-rose-600 px-2 py-0.5 rounded-md zh-text";
+                }
+            });
+
+            document.getElementById('check-match-btn').classList.add('hidden');
+            showFeedback(allCorrect, q.explanation);
+        }
+
+        /* --- RENDERER: MODE 1B (CONTEXT CHOICE) --- */
+        function renderContextQuestion(q, container) {
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl border border-purple-200 p-4 shadow-sm">
+                    <span class="text-xs font-extrabold uppercase text-indigo-600 bg-indigo-100 px-2.5 py-0.5 rounded-full">
+                        <i class="fas fa-comments mr-1"></i> Tình huống thực tế
+                    </span>
+                    <h3 class="text-base sm:text-lg font-extrabold text-purple-950 mt-2 mb-4 leading-relaxed">${q.prompt}</h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${q.options.map(opt => `
+                            <button id="opt-${opt.id}" onclick="selectMultipleChoice('${opt.id}', '${q.answer}')"
+                                class="p-4 rounded-2xl border-2 border-purple-200 hover:border-purple-500 bg-purple-50/50 hover:bg-purple-100/70 text-left transition flex items-center gap-3 group cursor-pointer">
+                                <span class="w-9 h-9 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center shrink-0 group-hover:scale-110 transition">${opt.id}</span>
+                                <span class="zh-text font-extrabold text-purple-900 text-sm sm:text-base">${opt.text}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+                <div id="feedback-box" class="hidden"></div>
+            `;
+        }
+
+        /* --- RENDERER: MODE 2 (FILL IN THE BLANK) --- */
+        function renderFillBlankQuestion(q, container) {
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl border border-pink-200 p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-extrabold uppercase text-pink-600 bg-pink-100 px-2.5 py-0.5 rounded-full">
+                            <i class="fas fa-edit mr-1"></i> Chọn đáp án đúng điền vào chỗ trống
+                        </span>
+                    </div>
+
+                    <div class="bg-purple-50/80 border border-purple-200 rounded-2xl p-3.5 my-2 text-center">
+                        <p class="zh-text text-xl sm:text-2xl font-black text-purple-950 tracking-wide">${q.sentence}</p>
+                        <p class="text-xs sm:text-sm text-purple-600 font-semibold mt-1">${q.pinyin}</p>
+                        <p class="text-xs text-slate-500 italic mt-0.5">(${q.translation})</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
+                        ${q.options.map(opt => `
+                            <button id="opt-${opt.key}" onclick="selectMultipleChoice('${opt.key}', '${q.answer}')"
+                                class="p-3 rounded-2xl border-2 border-purple-200 hover:border-pink-500 bg-white hover:bg-pink-50 transition flex items-center gap-3 shadow-sm cursor-pointer">
+                                <span class="w-8 h-8 rounded-xl bg-pink-500 text-white font-black flex items-center justify-center shrink-0">${opt.key}</span>
+                                <span class="zh-text font-extrabold text-slate-800 text-base">${opt.text}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+                <div id="feedback-box" class="hidden"></div>
+            `;
+        }
+
+        /* --- RENDERER: MODE 3 (READING COMPREHENSION) --- */
+        function renderReadingQuestion(q, container) {
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl border border-amber-200 p-3.5 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-extrabold uppercase text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                            <i class="fas fa-book-open mr-1"></i> Đọc hiểu đoạn văn ngắn
+                        </span>
+                        <span class="text-xs font-bold text-slate-400">Độ dài: ${q.wordCount}</span>
+                    </div>
+
+                    <!-- Reading Passage Box -->
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 mb-2.5">
+                        <p class="zh-text text-base sm:text-lg leading-relaxed text-slate-900 font-medium">${q.passage}</p>
+                    </div>
+
+                    <!-- Question -->
+                    <p class="zh-text text-sm sm:text-base font-extrabold text-purple-950 mb-2">
+                        <i class="fas fa-question-circle text-amber-500 mr-1"></i> ${q.question}
+                    </p>
+
+                    <!-- Options -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        ${q.options.map(opt => `
+                            <button id="opt-${opt.key}" onclick="selectMultipleChoice('${opt.key}', '${q.answer}')"
+                                class="p-2.5 rounded-xl border-2 border-purple-200 hover:border-amber-500 bg-white hover:bg-amber-50 text-left transition flex items-center gap-2.5 cursor-pointer">
+                                <span class="w-7 h-7 rounded-lg bg-amber-500 text-white font-black text-xs flex items-center justify-center shrink-0">${opt.key}</span>
+                                <span class="zh-text font-bold text-slate-800 text-xs sm:text-sm">${opt.text}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+                <div id="feedback-box" class="hidden"></div>
+            `;
+        }
+
+        /* --- SHARED HANDLER FOR MULTIPLE CHOICE (MODES 1B, 2, 3) --- */
+        function selectMultipleChoice(selectedKey, correctKey) {
+            if (questionAnswered) return;
+            questionAnswered = true;
+
+            const q = QUIZ_DATA[activeMode][currentQuestionIndex];
+            const isCorrect = selectedKey === correctKey;
+
+            // Style all option buttons
+            const optionKeys = activeMode === 1 ? ['A', 'B'] : ['A', 'B', 'C'];
+            optionKeys.forEach(k => {
+                const btn = document.getElementById(`opt-${k}`);
+                if (!btn) return;
+                btn.disabled = true;
+                btn.classList.remove('hover:border-purple-500', 'hover:border-pink-500', 'hover:border-amber-500', 'hover:bg-purple-100/70', 'hover:bg-pink-50', 'hover:bg-amber-50');
+
+                if (k === correctKey) {
+                    btn.className = "p-3 rounded-2xl border-2 border-emerald-500 bg-emerald-100 text-left flex items-center gap-3 shadow-md";
+                } else if (k === selectedKey && !isCorrect) {
+                    btn.className = "p-3 rounded-2xl border-2 border-rose-500 bg-rose-100 text-left flex items-center gap-3 opacity-90";
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            showFeedback(isCorrect, q.explanation);
+        }
+
+        /* --- RENDERER: MODE 4 (TRANSLATION ZH -> VI) --- */
+        function renderTranslationQuestion(q, container) {
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-extrabold uppercase text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                            <i class="fas fa-language mr-1"></i> Tập dịch Trung - Việt (Câu ${currentQuestionIndex + 1}/5)
+                        </span>
+                    </div>
+
+                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 text-center mb-3">
+                        <p class="zh-text text-xl sm:text-2xl font-black text-emerald-950">${q.chinese}</p>
+                        <p class="text-xs sm:text-sm text-emerald-700 font-semibold mt-1">${q.pinyin}</p>
+                    </div>
+
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nhập bản dịch tiếng Việt của bạn:</label>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <input id="translation-input" type="text" placeholder="Ví dụ: Mì bò của quán này vừa to vừa ngon..."
+                            class="flex-1 border-2 border-purple-200 focus:border-emerald-500 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 bg-purple-50/30"
+                            onkeydown="if(event.key==='Enter') checkTranslationAnswer()">
+                        
+                        <button id="btn-submit-trans" onclick="checkTranslationAnswer()"
+                            class="btn-3d-emerald text-white font-extrabold px-4 py-2.5 rounded-xl text-sm shrink-0 cursor-pointer">
+                            <i class="fas fa-check mr-1"></i> Kiểm tra
+                        </button>
+
+                        <button id="btn-ref-trans" onclick="revealReferenceTranslation()"
+                            class="btn-3d-amber text-white font-extrabold px-4 py-2.5 rounded-xl text-sm shrink-0 cursor-pointer">
+                            <i class="fas fa-eye mr-1"></i> Tham khảo câu dịch
+                        </button>
+                    </div>
+                </div>
+                <div id="feedback-box" class="hidden"></div>
+            `;
+        }
+
+        function checkTranslationAnswer() {
+            if (questionAnswered) return;
+            const inputEl = document.getElementById('translation-input');
+            const userVal = inputEl.value.trim().toLowerCase();
+
+            if (!userVal) {
+                inputEl.classList.add('border-rose-400', 'bg-rose-50');
+                inputEl.placeholder = "Bạn hãy gõ câu dịch hoặc bấm 'Tham khảo câu dịch' nhé!";
+                playSound('wrong');
+                return;
+            }
+
+            questionAnswered = true;
+            inputEl.disabled = true;
+            const q = QUIZ_DATA[4][currentQuestionIndex];
+
+            // Simple keyword matching check
+            const matchedCount = q.keywords.filter(kw => userVal.includes(kw)).length;
+            const isGood = matchedCount >= 2 || userVal.includes("vừa");
+
+            const explanationHtml = `
+                <div class="space-y-1">
+                    <p><strong class="text-emerald-800">Câu dịch tham khảo chuẩn:</strong> <span class="font-extrabold text-purple-950">"${q.reference}"</span></p>
+                    <p class="text-xs text-slate-700"><strong>Phân tích ngữ pháp:</strong> ${q.note}</p>
+                </div>
+            `;
+            showFeedback(isGood, explanationHtml);
+        }
+
+        function revealReferenceTranslation() {
+            if (questionAnswered) return;
+            questionAnswered = true;
+            const inputEl = document.getElementById('translation-input');
+            inputEl.disabled = true;
+
+            const q = QUIZ_DATA[4][currentQuestionIndex];
+            const explanationHtml = `
+                <div class="space-y-1">
+                    <p><strong class="text-amber-800">Câu dịch tham khảo chuẩn:</strong> <span class="font-extrabold text-purple-950">"${q.reference}"</span></p>
+                    <p class="text-xs text-slate-700"><strong>Phân tích ngữ pháp:</strong> ${q.note}</p>
+                </div>
+            `;
+            // Grant partial/learning credit
+            playSound('correct');
+            addScore(10);
+            modeCorrectCount++;
+
+            const fbBox = document.getElementById('feedback-box');
+            fbBox.className = "bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 shadow-md animate-pop flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3";
+            fbBox.innerHTML = `
+                <div class="flex-1">
+                    <div class="font-extrabold text-amber-800 text-sm flex items-center gap-1.5 mb-1">
+                        <i class="fas fa-lightbulb text-amber-500"></i> Tuyệt vời! Cùng đối chiếu với bản dịch chuẩn nhé (+10 điểm):
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-800">${explanationHtml}</div>
+                </div>
+                <button onclick="nextQuestion()" class="btn-3d-purple text-white font-extrabold px-5 py-2.5 rounded-xl text-sm shrink-0 self-end sm:self-center cursor-pointer">
+                    ${currentQuestionIndex < QUIZ_DATA[activeMode].length - 1 ? 'Câu tiếp theo <i class="fas fa-arrow-right ml-1"></i>' : 'Hoàn thành <i class="fas fa-flag-checkered ml-1"></i>'}
+                </button>
+            `;
+            fbBox.classList.remove('hidden');
+        }
+
+        /* ---------------- 7. FEEDBACK & PROGRESSION ---------------- */
+        function showFeedback(isCorrect, explanationHtml) {
+            const fbBox = document.getElementById('feedback-box');
+            const isLast = currentQuestionIndex >= QUIZ_DATA[activeMode].length - 1;
+
+            if (isCorrect) {
+                playSound('correct');
+                addScore(20);
+                modeCorrectCount++;
+                const praise = getRandomPraise();
+
+                fbBox.className = "bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3.5 shadow-md animate-pop flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3";
+                fbBox.innerHTML = `
+                    <div class="flex-1">
+                        <div class="font-extrabold text-emerald-800 text-sm sm:text-base flex items-center gap-2 mb-1">
+                            <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs"><i class="fas fa-check"></i></span>
+                            <span>${praise} (+20 điểm)</span>
+                        </div>
+                        <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">${explanationHtml}</div>
+                    </div>
+                    <button onclick="nextQuestion()" class="btn-3d-emerald text-white font-extrabold px-5 py-2.5 rounded-xl text-sm shrink-0 self-end sm:self-center cursor-pointer">
+                        ${isLast ? 'Xem kết quả <i class="fas fa-trophy ml-1"></i>' : 'Câu tiếp theo <i class="fas fa-arrow-right ml-1"></i>'}
+                    </button>
+                `;
+            } else {
+                playSound('wrong');
+                const encourage = getRandomEncourage();
+
+                fbBox.className = "bg-rose-50 border-2 border-rose-400 rounded-2xl p-3.5 shadow-md animate-pop flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3";
+                fbBox.innerHTML = `
+                    <div class="flex-1">
+                        <div class="font-extrabold text-rose-800 text-sm sm:text-base flex items-center gap-2 mb-1">
+                            <span class="w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center text-xs"><i class="fas fa-heart"></i></span>
+                            <span>${encourage}</span>
+                        </div>
+                        <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">${explanationHtml}</div>
+                    </div>
+                    <button onclick="nextQuestion()" class="btn-3d-pink text-white font-extrabold px-5 py-2.5 rounded-xl text-sm shrink-0 self-end sm:self-center cursor-pointer">
+                        ${isLast ? 'Xem kết quả <i class="fas fa-trophy ml-1"></i>' : 'Tiếp tục <i class="fas fa-arrow-right ml-1"></i>'}
+                    </button>
+                `;
+            }
+
+            fbBox.classList.remove('hidden');
+            // Auto scroll smoothly to feedback box
+            setTimeout(() => {
+                fbBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 50);
+        }
+
+        function nextQuestion() {
+            const total = QUIZ_DATA[activeMode].length;
+            if (currentQuestionIndex < total - 1) {
+                currentQuestionIndex++;
+                renderCurrentQuestion();
+            } else {
+                showModeSummary();
+            }
+        }
+
+        function showModeSummary() {
+            playSound('complete');
+            const total = QUIZ_DATA[activeMode].length;
+            document.getElementById('summary-correct').textContent = `${modeCorrectCount} / ${total}`;
+            document.getElementById('summary-total-score').textContent = totalScore;
+
+            const badgeEl = document.getElementById(`badge-mode-${activeMode}`);
+            if (badgeEl) {
+                badgeEl.innerHTML = `<i class="fas fa-check-circle text-emerald-500"></i> ${modeCorrectCount}/${total}`;
+                badgeEl.className = "text-xs font-extrabold text-emerald-600";
+            }
+
+            const titleEl = document.getElementById('summary-title');
+            const subEl = document.getElementById('summary-subtitle');
+            if (modeCorrectCount === total) {
+                titleEl.textContent = "Đỉnh cao! Tuyệt đối 100%! 🏆";
+                subEl.textContent = "Bạn đã chinh phục trọn vẹn dạng bài này không sai câu nào!";
+            } else if (modeCorrectCount >= Math.ceil(total / 2)) {
+                titleEl.textContent = "Làm tốt lắm! 👏";
+                subEl.textContent = "Bạn đã nắm được phần lớn kiến thức rồi, tiếp tục luyện thêm nhé!";
+            } else {
+                titleEl.textContent = "Hoàn thành lượt luyện tập! 💪";
+                subEl.textContent = "Hãy xem lại bảng so sánh lý thuyết và thử chinh phục lại điểm cao hơn nha!";
+            }
+
+            navigateTo('summary');
+        }
+    </script>
+</body>
+</html>
